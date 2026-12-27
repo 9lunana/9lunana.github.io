@@ -1008,6 +1008,160 @@
     "published": "2026-12-26T15:38:33Z"
   },
   {
+    "title": "Proxmox VE 컨테이너 콘솔 취약점으로 호스트에서 루트 명령 실행 가능",
+    "url": "https://news.hada.io/topic?id=39771",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T04:35:11Z"
+  },
+  {
+    "title": "Project Skymetal: Bazel의 Java 코드를 Rust로 단계적으로 옮긴다",
+    "url": "https://news.hada.io/topic?id=39772",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T04:38:11Z"
+  },
+  {
+    "title": "Show GN: KYRA AI Guardrail – AI 프롬프트의 개인정보·API 키 유출을 방지하는 오픈소스 Chrome 확장 프로그램",
+    "url": "https://news.hada.io/topic?id=39773",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T05:07:28Z"
+  },
+  {
+    "title": "UK Pirate Radio - 영국 해적 라디오 방송국 1,400곳의 기록",
+    "url": "https://news.hada.io/topic?id=39774",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T05:31:56Z"
+  },
+  {
+    "title": "Show GN: 여긴안전 - 재난문자 끄고, 당일 내역만 확인하는 아이폰 앱",
+    "url": "https://news.hada.io/topic?id=39775",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T05:34:33Z"
+  },
+  {
+    "title": "임의의 도형을 겹치지 않는 꽃무늬로 채우는 알고리즘",
+    "url": "https://news.hada.io/topic?id=39776",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T06:31:55Z"
+  },
+  {
+    "title": "런던의 실시간 얼굴 인식 카메라, 치안과 사생활의 경계를 흐리다",
+    "url": "https://news.hada.io/topic?id=39777",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T07:32:54Z"
+  },
+  {
+    "title": "Windows 11에도 네이티브 NVMe 드라이버 도입 예정",
+    "url": "https://news.hada.io/topic?id=39778",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T08:01:43Z"
+  },
+  {
+    "title": "Show GN: &quot;좋아요&quot; 말고 진짜 써본 첫 유저·14일 테스터를 모으는 플랫폼을 무료로 만들고 있습니다",
+    "url": "https://news.hada.io/topic?id=39779",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T08:30:07Z"
+  },
+  {
+    "title": "Qwen3-32B의 버퍼 오버플로 탐지는 뉴런 56개에 집중돼 있을까?",
+    "url": "https://news.hada.io/topic?id=39780",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T08:32:15Z"
+  },
+  {
+    "title": "Show GN: LastJ - WAR 파일 하나로 Java 라이브러리 취약점과 지원 종료 점검",
+    "url": "https://news.hada.io/topic?id=39781",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T09:03:19Z"
+  },
+  {
+    "title": "glibc의 세제곱근 함수 cbrt는 단조성을 지키지 않음",
+    "url": "https://news.hada.io/topic?id=39782",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T09:03:48Z"
+  },
+  {
+    "title": "FTLC - 오브젝트 파일 없이 빌드하는 C/C++ 컴파일러",
+    "url": "https://news.hada.io/topic?id=39783",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T09:32:14Z"
+  },
+  {
+    "title": "토스, 외부 보안업체 접근 키 탈취로 계열사·제휴업체 임직원 개인정보 유출",
+    "url": "https://news.hada.io/topic?id=39785",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T10:18:21Z"
+  },
+  {
+    "title": "Obsidian 2026 설문, 응답자 절반이 노트 협업에 관심",
+    "url": "https://news.hada.io/topic?id=39788",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T12:32:48Z"
+  },
+  {
+    "title": "AI에 밀리다? 일본 산세이도가 뽑은 올해의 신조어 ‘규라레루’",
+    "url": "https://news.hada.io/topic?id=39790",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T13:35:14Z"
+  },
+  {
+    "title": "dav1d 1.6.0 - 1080p AV1 디코딩이 64스레드에서 약 40% 빨라짐",
+    "url": "https://news.hada.io/topic?id=39791",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T13:38:14Z"
+  },
+  {
+    "title": "Show GN: ImageWorker – Python 없이 실행하는 로컬 AI 이미지·동영상 생성 도구",
+    "url": "https://news.hada.io/topic?id=39793",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T14:31:15Z"
+  },
+  {
+    "title": "37단계와 38단계 SHA-512에서 표준 초깃값으로 첫 충돌 확인",
+    "url": "https://news.hada.io/topic?id=39794",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T14:33:52Z"
+  },
+  {
+    "title": "Asahi Linux, M3 맥에서도 KVM 하드웨어 가속 지원",
+    "url": "https://news.hada.io/topic?id=39795",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-27T14:36:52Z"
+  },
+  {
+    "title": "The January lift: How to grow your Substack in the new year",
+    "url": "https://on.substack.com/p/the-january-lift-how-to-grow-your",
+    "source": "On Substack",
+    "category": "Reading",
+    "published": "2026-12-17T18:57:39Z"
+  },
+  {
+    "title": "The January lift: How to share your Substack on each social media platform",
+    "url": "https://on.substack.com/p/the-january-lift-how-to-share-your",
+    "source": "On Substack",
+    "category": "Reading",
+    "published": "2026-12-22T18:13:28Z"
+  },
+  {
     "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
     "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
     "source": "OpenAI News",
@@ -1510,6 +1664,13 @@
     "source": "CoinDesk",
     "category": "Blockchain",
     "published": "2026-12-25T12:30:00Z"
+  },
+  {
+    "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
+    "url": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-26T17:30:00Z"
   },
   {
     "title": "It’s time to update the store-of-value definition in the age of AI and hacking",
