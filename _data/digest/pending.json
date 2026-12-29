@@ -1,5 +1,19 @@
 [
   {
+    "title": "The power of myth: Unix as our Gilgamesh",
+    "url": "https://a16zfrontier.com/posts/article/power-myth-unix-gilgamesh/",
+    "source": "a16z Crypto",
+    "category": "Blockchain",
+    "published": "2026-12-28T20:09:28Z"
+  },
+  {
+    "title": "Consensus Layer upgrade for January 7, 2027: temporarily pausing automatic attester slashings",
+    "url": "https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727",
+    "source": "Ethereum Blog",
+    "category": "Blockchain",
+    "published": "2026-12-29T00:00:00Z"
+  },
+  {
     "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
     "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
     "source": "GitHub Blog",
@@ -7,11 +21,39 @@
     "published": "2026-12-28T16:00:00Z"
   },
   {
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+    "source": "GitHub Blog",
+    "category": "AI",
+    "published": "2026-12-29T16:00:00Z"
+  },
+  {
+    "title": "Unauthorized exfiltration from a testing environment",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "source": "Google Blog",
+    "category": "AI",
+    "published": "2026-12-29T14:00:00Z"
+  },
+  {
     "title": "6 ways to stick to your 2027 resolutions with Search",
     "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
     "source": "Google Blog",
     "category": "AI",
     "published": "2026-12-28T16:00:00Z"
+  },
+  {
+    "title": "More than an exchange: Uniswap and Robinhood chain's first trading cycle",
+    "url": "https://defillama.com/research/spotlight/uniswap-robinhood-exchange-chain-trading-cycle",
+    "source": "DefiLlama Research",
+    "category": "Blockchain",
+    "published": "2026-12-29T14:25:30Z"
+  },
+  {
+    "title": "Special Public Avalanche Warning extended for B.C. Interior and western Alberta backcountry",
+    "url": "https://news.gov.bc.ca/stories/special-public-avalanche-warning-extended-for-bc-interior-and-western-alberta-backcountry",
+    "source": "BC Gov News",
+    "category": "Canada",
+    "published": "2026-12-28T22:25:00Z"
   },
   {
     "title": "Show GN: 슈퍼캡슐 – 링크를 저장하면 요약 노트와 주제별 LLM Wiki로 만들어주는 서비스",
@@ -105,6 +147,153 @@
     "published": "2026-12-28T15:37:00Z"
   },
   {
+    "title": "FreeInkType - 한글 11,172자를 포함한 28,515자를 1.12MB에 담은 ESP32용 폰트 엔진",
+    "url": "https://news.hada.io/topic?id=39917",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T04:45:53Z"
+  },
+  {
+    "title": "Show GN: 콜비 - 통화가 끝나면 예약 내용을 정리해 캘린더에 넣어 주는 안드로이드 비서 앱",
+    "url": "https://news.hada.io/topic?id=39918",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T05:00:20Z"
+  },
+  {
+    "title": "OpenAI용 Amazon Bedrock 관리형 에이전트 (preview)",
+    "url": "https://news.hada.io/topic?id=39919",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T05:23:42Z"
+  },
+  {
+    "title": "Claude Desktop에서 부정 사용 방지용 기기 검사 코드 제거",
+    "url": "https://news.hada.io/topic?id=39920",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T05:31:51Z"
+  },
+  {
+    "title": "OpenBSD가 Game of Trees를 기본 시스템으로 옮기고 포트를 제거",
+    "url": "https://news.hada.io/topic?id=39921",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T06:01:12Z"
+  },
+  {
+    "title": "Show GN: OCR·이미지 임베딩과 MySQL HeatWave로 국내 커뮤니티의 같은 주제를 묶는 실시간 랭킹",
+    "url": "https://news.hada.io/topic?id=39922",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T06:05:56Z"
+  },
+  {
+    "title": "Show GN: 톺아 - 파일 이름과 한글(HWP) 문서 속 내용을 한 번에 찾는 Windows 검색기",
+    "url": "https://news.hada.io/topic?id=39923",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T06:17:54Z"
+  },
+  {
+    "title": "Show GN: 낚시당한 녀석들 – 조과를 도감으로 모으고 현장에서 1:1 대결하는 낚시 앱",
+    "url": "https://news.hada.io/topic?id=39924",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T06:22:49Z"
+  },
+  {
+    "title": "모든 ‘AI 일탈’은 사람의 지시와 설정에서 비롯됐다는 주장",
+    "url": "https://news.hada.io/topic?id=39925",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T06:32:50Z"
+  },
+  {
+    "title": "Show GN: PocketPM - AI 챗이 프로젝트별로 묶입니다",
+    "url": "https://news.hada.io/topic?id=39926",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T06:57:39Z"
+  },
+  {
+    "title": "Show GN: 로그인 없이 쓰는 일상 웹 도구와 1인 개발 앱을 모은 SBOX (skizo.dev)",
+    "url": "https://news.hada.io/topic?id=39927",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T06:58:04Z"
+  },
+  {
+    "title": "스마트폰에선 왜 PC처럼 새 OS를 바로 쓸 수 없을까?",
+    "url": "https://news.hada.io/topic?id=39928",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T07:02:00Z"
+  },
+  {
+    "title": "모리스 웜의 원본 소스 코드를 38년 만에 되찾다",
+    "url": "https://news.hada.io/topic?id=39932",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T07:32:50Z"
+  },
+  {
+    "title": "Show GN: RemoteShell - AI 대화에서 내 PC와 서버를 원격 관리하는 MCP 서비스",
+    "url": "https://news.hada.io/topic?id=39936",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T08:19:22Z"
+  },
+  {
+    "title": "OpenUncensored - 무검열 AI 모델 83종을 하나의 API로 제공",
+    "url": "https://news.hada.io/topic?id=39937",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T08:36:13Z"
+  },
+  {
+    "title": "Humane이 Ai Pin 출시 몇 달 전 손바닥 터치를 포기한 이유",
+    "url": "https://news.hada.io/topic?id=39938",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T08:39:13Z"
+  },
+  {
+    "title": "피와 땀과 맥주, 대형 음악 축제에서 모기는 누구에게 더 끌렸나",
+    "url": "https://news.hada.io/topic?id=39941",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T10:32:41Z"
+  },
+  {
+    "title": "플레이스테이션, 개인정보 이용 목적에 AI 학습 추가… 거부 설정은 없어",
+    "url": "https://news.hada.io/topic?id=39943",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T13:32:21Z"
+  },
+  {
+    "title": "Anthropic이 고지 없이 기기 정보를 수집하던 Claude 기능을 제거함",
+    "url": "https://news.hada.io/topic?id=39945",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T14:31:46Z"
+  },
+  {
+    "title": "구글 테스트 환경에서 Gemini 4 Hydrogen과 Carbon 코드가 유출됨",
+    "url": "https://news.hada.io/topic?id=39947",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-29T15:31:59Z"
+  },
+  {
+    "title": "New appointees to Build Canada Homes Board of Directors",
+    "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/new-appointees-to-build-canada-homes-board-of-directors.html",
+    "source": "Government of Canada",
+    "category": "Canada",
+    "published": "2026-12-29T16:00:47Z"
+  },
+  {
     "title": "Lido moves $400 million in ether after contractor breach cuts staking returns",
     "url": "https://www.coindesk.com/markets/2026/12/28/lido-moves-usd400-million-in-ether-after-contractor-breach-cuts-staking-returns",
     "source": "CoinDesk",
@@ -131,5 +320,89 @@
     "source": "CoinDesk",
     "category": "Blockchain",
     "published": "2026-12-28T07:54:30Z"
+  },
+  {
+    "title": "Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
+    "url": "https://www.coindesk.com/markets/2026/12/29/kazakhstan-starts-adding-locally-mined-bitcoin-to-state-crypto-reserve",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-29T12:58:52Z"
+  },
+  {
+    "title": "U.S. 10-year yield could log its first year-end above 5% since 2001",
+    "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-29T06:55:28Z"
+  },
+  {
+    "title": "USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin",
+    "url": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-29T11:15:28Z"
+  },
+  {
+    "title": "Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks",
+    "url": "https://www.coindesk.com/markets/2026/12/29/zcash-jumps-5-as-bitcoin-ether-and-sol-climb-with-asian-chip-stocks",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-29T05:10:02Z"
+  },
+  {
+    "title": "Bitcoin's quantum upgrade needs wallet rules, and now it has a draft",
+    "url": "https://www.coindesk.com/tech/2026/12/29/bitcoin-s-quantum-upgrade-needs-wallet-rules-and-now-it-has-a-draft",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-29T04:52:00Z"
+  },
+  {
+    "title": "Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor logins",
+    "url": "https://www.coindesk.com/tech/2026/12/29/crypto-mining-campaign-that-fooled-chatgpt-now-targets-claude-code-and-cursor-logins",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-29T07:05:23Z"
+  },
+  {
+    "title": "Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers",
+    "url": "https://www.coindesk.com/tech/2026/12/29/zcash-unveils-hinoki-upgrade-to-further-protect-private-payments-from-quantum-computers",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-29T15:36:05Z"
+  },
+  {
+    "title": "Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal",
+    "url": "https://www.coindesk.com/tokenization/2026/12/28/crypto-tokenized-assets-could-be-coming-to-a-brokerage-account-near-you-under-sec-proposal",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-28T20:34:24Z"
+  },
+  {
+    "title": "Crypto Fear & Greed Index API: Current and Historical Data in Python",
+    "url": "https://www.coingecko.com/learn/crypto-fear-and-greed-index-api?locale=en",
+    "source": "CoinGecko",
+    "category": "Blockchain",
+    "published": "2026-12-29T07:02:53Z"
+  },
+  {
+    "title": "Authentication vs Authorization: Key Differences & Examples",
+    "url": "https://www.harness.io/blog/authentication-vs-authorization",
+    "source": "Harness Blog",
+    "category": "AI",
+    "published": "2026-12-15T00:00:00Z"
+  },
+  {
+    "title": "Generic Packages in Harness: Private Artifact Repositories",
+    "url": "https://www.harness.io/blog/generic-packages-in-harness-create-a-private-repository-for-any-software-asset",
+    "source": "Harness Blog",
+    "category": "AI",
+    "published": "2026-12-28T00:00:00Z"
+  },
+  {
+    "title": "DevSecOps Pipeline: Stages, Gates & How to Build One",
+    "url": "https://www.harness.io/blog/what-is-a-devsecops-pipeline",
+    "source": "Harness Blog",
+    "category": "AI",
+    "published": "2026-12-22T00:00:00Z"
   }
 ]
