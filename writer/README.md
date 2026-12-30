@@ -7,7 +7,7 @@ serves a compatible standalone editor for older links.
 ## Provisioned resources
 
 - Cloudflare account: see `account_id` in [wrangler.jsonc](wrangler.jsonc).
-- Worker: `nefertt-writer`.
+- Worker: [`blog-writer`](https://blog-writer.yonayonay.workers.dev).
 - D1 database: `nefertt-writer` (`7106355a-00d4-492d-8b33-c5a7c919ab83`).
 - GitHub repository and publication branch: `9lunana/9lunana.github.io`, `main`.
 - Allowed GitHub user ID: `170924802`. Authorization uses this immutable ID rather than the account name.
@@ -33,7 +33,7 @@ The app requests the GitHub `public_repo` scope so the owner can publish to this
 
 ## Development and verification
 
-The npm packages are `9lunana-astro-site` in `astro/` and `9lunana-writer` in `writer/`. The Worker and D1 database both keep the name `nefertt-writer`.
+The npm packages are `9lunana-astro-site` in `astro/` and `9lunana-writer` in `writer/`. The `blog-writer` Worker uses the existing `nefertt-writer` D1 database. Keep its binding, database ID and backup target unchanged when renaming the Worker.
 
 Run these commands from the repository root.
 
@@ -66,6 +66,8 @@ The editor at `/admin/` uses the default Worker URL in [admin.astro](../astro/sr
 To override it, set the repository Actions variable `PUBLIC_WRITER_URL`. The deployment workflow passes it to Astro.
 The Worker allows API requests only from its own origin and the origin configured in `SITE_URL`.
 Never put the GitHub Client Secret or the session secret in a `PUBLIC_` variable.
+
+The production OAuth callback is `https://blog-writer.yonayonay.workers.dev/auth/callback`. For a Worker rename, update the existing Worker in place to preserve its secrets, update the OAuth app homepage and exact callback, and check the administrator URL and Cron trigger after deployment.
 
 When renaming the GitHub account or repository, update [the public site URL](../shared/site.json), the editor links in [editor.html](src/editor.html)
 and the Worker's `SITE_URL` and `GITHUB_REPOSITORY` together. Deploy both the Worker and the site. The OAuth callback stays on the Worker domain.
@@ -105,6 +107,8 @@ Use **초안 휴지통으로** or **수정본 휴지통으로** to move a privat
 Trash requires migration `0002_draft_trash.sql` before deploying the updated Worker. Deletion/restoration require the current revision and CSRF, and are blocked during publication.
 
 ## Post editor
+
+In **글 목록**, combine **모든 카테고리** with the language and search filters. A parent category includes all of its children. Counts reflect the filtered results across tabs. Published posts use their live category until the edited category is published.
 
 Blog summaries and tags are optional. The post slug doubles as the translation key. When the other language already has a unique post with that slug, the editor can link to its legacy key without rewriting the original.
 

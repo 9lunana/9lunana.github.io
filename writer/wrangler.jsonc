@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "nefertt-writer",
+  "name": "blog-writer",
   "account_id": "c21794f0c62dc68f2ed8cc370f9fbf98",
   "main": "src/worker.ts",
   "compatibility_date": "2026-10-09",

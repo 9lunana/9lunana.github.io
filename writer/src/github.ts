@@ -54,7 +54,7 @@ export async function github<T>(token: string, path: string, init: RequestInit =
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${token}`,
-      "User-Agent": "nefertt-writer",
+      "User-Agent": "blog-writer",
       "X-GitHub-Api-Version": "2022-11-28",
       "Content-Type": "application/json",
     },
