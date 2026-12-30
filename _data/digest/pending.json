@@ -7,11 +7,25 @@
     "published": "2026-12-28T20:09:28Z"
   },
   {
+    "title": "Why AI Security Testing Needs Both Automation and Human Attackers",
+    "url": "https://bishopfox.com/blog/why-ai-security-testing-needs-automation-human-attackers",
+    "source": "Bishop Fox",
+    "category": "Security",
+    "published": "2026-12-29T08:00:00Z"
+  },
+  {
     "title": "Consensus Layer upgrade for January 7, 2027: temporarily pausing automatic attester slashings",
     "url": "https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727",
     "source": "Ethereum Blog",
     "category": "Blockchain",
     "published": "2026-12-29T00:00:00Z"
+  },
+  {
+    "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+    "source": "GitHub Blog",
+    "category": "AI",
+    "published": "2026-12-30T16:00:00Z"
   },
   {
     "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
@@ -26,6 +40,20 @@
     "source": "GitHub Blog",
     "category": "AI",
     "published": "2026-12-29T16:00:00Z"
+  },
+  {
+    "title": "The latest AI news we announced in December 2026",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+    "source": "Google Blog",
+    "category": "AI",
+    "published": "2026-12-29T15:00:00Z"
+  },
+  {
+    "title": "60 of our biggest announcements in 2026",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+    "source": "Google Blog",
+    "category": "AI",
+    "published": "2026-12-29T15:00:00Z"
   },
   {
     "title": "Unauthorized exfiltration from a testing environment",
@@ -47,6 +75,13 @@
     "source": "DefiLlama Research",
     "category": "Blockchain",
     "published": "2026-12-29T14:25:30Z"
+  },
+  {
+    "title": "Minimum piece rates increase Dec. 31 for hand-harvest farm workers",
+    "url": "https://news.gov.bc.ca/releases/2026PSEL0045-001207",
+    "source": "BC Gov News",
+    "category": "Canada",
+    "published": "2026-12-30T16:00:00Z"
   },
   {
     "title": "Special Public Avalanche Warning extended for B.C. Interior and western Alberta backcountry",
@@ -287,11 +322,186 @@
     "published": "2026-12-29T15:31:59Z"
   },
   {
+    "title": "Show GN: 달빛 누각 - 여러 사람이 함께 풍등을 띄우는 인터랙티브 3D 웹사이트",
+    "url": "https://news.hada.io/topic?id=39990",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T06:29:57Z"
+  },
+  {
+    "title": "소프트웨어의 다음 혁신은 추상화 계층을 걷어내는 데서 온다",
+    "url": "https://news.hada.io/topic?id=39991",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T06:34:55Z"
+  },
+  {
+    "title": "ConfusedTCP, 리눅스 듀얼 스택 서버는 기본 설정에서도 원격 커널 메모리 손상에 취약",
+    "url": "https://news.hada.io/topic?id=39992",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T06:37:55Z"
+  },
+  {
+    "title": "Show GN: Blurcept - 영상 속 인물을 자동으로 추적하고 모자이크하는 앱",
+    "url": "https://news.hada.io/topic?id=39994",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T06:47:49Z"
+  },
+  {
+    "title": "Show GN: 탑골공원 비둘기 사진관 - 손을 떼는 순간 비둘기 증명사진을 찍는 웹게임",
+    "url": "https://news.hada.io/topic?id=39995",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T07:18:17Z"
+  },
+  {
+    "title": "Show GN: TokenCats - Claude Code와 Codex 토큰으로 고양이를 키우는 macOS 앱",
+    "url": "https://news.hada.io/topic?id=39996",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T07:57:40Z"
+  },
+  {
+    "title": "Claude Opus 5.6이 내게 묻지도 않고 ‘비윤리적’으로 본 기능을 지웠다",
+    "url": "https://news.hada.io/topic?id=39997",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T08:31:56Z"
+  },
+  {
+    "title": "우리는 프라이버시가 목적이 아니라 수단임을 잊었다",
+    "url": "https://news.hada.io/topic?id=39998",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T09:32:01Z"
+  },
+  {
+    "title": "Show GN: Reify - 사람 말고 AI 에이전트가 쓰라고 만든 C++ 게임 엔진",
+    "url": "https://news.hada.io/topic?id=39999",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T10:29:42Z"
+  },
+  {
+    "title": "Show GN: ko-pii-guard - 한국어 개인정보를 한 줄로 찾아 가리는 Python 패키지",
+    "url": "https://news.hada.io/topic?id=40000",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T10:32:53Z"
+  },
+  {
+    "title": "Ask HN: 요즘은 코딩 테스트에서 전체 디스크 접근 권한을 요구하는 게 일반적인가요?",
+    "url": "https://news.hada.io/topic?id=40001",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T10:34:33Z"
+  },
+  {
+    "title": "ChatGPT는 당신의 친구가 아니다",
+    "url": "https://news.hada.io/topic?id=40002",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T10:37:33Z"
+  },
+  {
+    "title": "‘군사급 보안’을 내세운 Troomi에서 남의 아이 폰도 제어할 수 있었다",
+    "url": "https://news.hada.io/topic?id=40006",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T12:33:20Z"
+  },
+  {
+    "title": "‘Glistening Summit’은 Claude의 또 다른 핑거프린팅 증거일까?",
+    "url": "https://news.hada.io/topic?id=40007",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T12:36:20Z"
+  },
+  {
+    "title": "1988~1995년 레이브 테이프 1,700개가 인터넷 아카이브에 올라왔다",
+    "url": "https://news.hada.io/topic?id=40010",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T13:31:03Z"
+  },
+  {
+    "title": "Show GN: PC 로컬 폴더 전체를 링크로 실시간 공유하는 웹서비스",
+    "url": "https://news.hada.io/topic?id=40011",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T14:17:02Z"
+  },
+  {
+    "title": "Show HN: Windows 3.1을 WebAssembly로 이식해 에뮬레이터 없이 실행",
+    "url": "https://news.hada.io/topic?id=40012",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T14:37:24Z"
+  },
+  {
+    "title": "문자열 연산은 악이다",
+    "url": "https://news.hada.io/topic?id=40013",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T14:40:24Z"
+  },
+  {
+    "title": "프로그래밍 언어 HolyC와 운영체제 TempleOS를 혼자 만든 테리 데이비스",
+    "url": "https://news.hada.io/topic?id=40014",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T14:43:24Z"
+  },
+  {
+    "title": "신경망 없이 ImageNet에서 AlexNet을 이긴 코드",
+    "url": "https://news.hada.io/topic?id=40015",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2026-12-30T15:35:29Z"
+  },
+  {
+    "title": "CBSA seizes 82 kg of cocaine from traveller at Gordie Howe International Bridge",
+    "url": "https://www.canada.ca/en/border-services-agency/news/2026/12/cbsa-seizes-82-kg-of-cocaine-from-traveller-at-gordie-howe-international-bridge.html",
+    "source": "Government of Canada",
+    "category": "Canada",
+    "published": "2026-12-30T16:00:00Z"
+  },
+  {
+    "title": "Three individuals fined a total of $7,500 for harvesting shellfish from a contaminated area in Surrey, British Columbia",
+    "url": "https://www.canada.ca/en/fisheries-oceans/news/2026/12/three-individuals-fined-a-total-of-7500-for-harvesting-shellfish-from-a-contaminated-area-in-surrey-british-columbia.html",
+    "source": "Government of Canada",
+    "category": "Canada",
+    "published": "2026-12-30T15:06:42Z"
+  },
+  {
     "title": "New appointees to Build Canada Homes Board of Directors",
     "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/new-appointees-to-build-canada-homes-board-of-directors.html",
     "source": "Government of Canada",
     "category": "Canada",
     "published": "2026-12-29T16:00:47Z"
+  },
+  {
+    "title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds",
+    "url": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-30T15:11:40Z"
+  },
+  {
+    "title": "South Korea blocks Naver’s $11.3 billion takeover of crypto exchange Upbit’s parent",
+    "url": "https://www.coindesk.com/business/2026/12/30/south-korea-blocks-naver-s-usd11-3-billion-takeover-of-crypto-exchange-upbit-s-parent",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-30T10:15:47Z"
+  },
+  {
+    "title": "Crypto Long & Short: 10 crypto predictions for 2027 and a report card for 2026",
+    "url": "https://www.coindesk.com/coindesk-indices/2026/12/30/crypto-long-and-short-10-crypto-predictions-for-2027-and-a-report-card-for-2026",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-30T15:00:53Z"
   },
   {
     "title": "Lido moves $400 million in ether after contractor breach cuts staking returns",
@@ -350,6 +560,62 @@
     "published": "2026-12-29T05:10:02Z"
   },
   {
+    "title": "21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup",
+    "url": "https://www.coindesk.com/markets/2026/12/30/21shares-shuts-dogecoin-ether-and-sol-etfs-as-it-cuts-most-of-its-u-s-lineup",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-30T05:04:37Z"
+  },
+  {
+    "title": "GitHub user asks XRP Ledger Foundation to clarify rules for trusted validators",
+    "url": "https://www.coindesk.com/markets/2026/12/30/a-top-xrp-ledger-official-faces-an-ethics-push-over-his-links-to-bot-plagued-trading-apps",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-30T09:18:02Z"
+  },
+  {
+    "title": "Bitcoin and gold slide as Cuba fears lift yields, ZEC jumps 7%",
+    "url": "https://www.coindesk.com/markets/2026/12/30/bitcoin-slips-under-usd48-000-with-gold-as-cuba-fears-lift-yields-zec-jumps-7",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-30T04:50:01Z"
+  },
+  {
+    "title": "Here's how bitcoin and XRP bear markets keep getting deeper",
+    "url": "https://www.coindesk.com/markets/2026/12/30/here-s-how-bitcoin-and-xrp-bear-markets-have-become-progressively-worse",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-30T05:47:16Z"
+  },
+  {
+    "title": "Venice’s AI token, VVV, extends December gains to nearly 60% as AI sales fund buybacks",
+    "url": "https://www.coindesk.com/markets/2026/12/30/venice-s-ai-token-vvv-extends-december-gains-to-nearly-60-as-ai-sales-fund-buybacks",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-30T10:14:59Z"
+  },
+  {
+    "title": "Judge blocks U.S. approval of single-stock bets on Kalshi, Coinbase and Bitnomial",
+    "url": "https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-29T19:11:41Z"
+  },
+  {
+    "title": "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms",
+    "url": "https://www.coindesk.com/policy/2026/12/30/crypto-exchanges-warn-european-users-of-trading-withdrawal-restrictions-as-tax-deadline-looms",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-30T11:55:26Z"
+  },
+  {
+    "title": "India names CoinSwitch in $5 billion crypto foreign exchange investigation",
+    "url": "https://www.coindesk.com/policy/2026/12/30/india-names-coinswitch-in-usd5-billion-crypto-foreign-exchange-investigation",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-30T06:01:00Z"
+  },
+  {
     "title": "Bitcoin's quantum upgrade needs wallet rules, and now it has a draft",
     "url": "https://www.coindesk.com/tech/2026/12/29/bitcoin-s-quantum-upgrade-needs-wallet-rules-and-now-it-has-a-draft",
     "source": "CoinDesk",
@@ -371,11 +637,25 @@
     "published": "2026-12-29T15:36:05Z"
   },
   {
+    "title": "Bittensor founder pledges to repay users after reported $36 million TAO hack",
+    "url": "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2026-12-30T13:01:01Z"
+  },
+  {
     "title": "Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal",
     "url": "https://www.coindesk.com/tokenization/2026/12/28/crypto-tokenized-assets-could-be-coming-to-a-brokerage-account-near-you-under-sec-proposal",
     "source": "CoinDesk",
     "category": "Blockchain",
     "published": "2026-12-28T20:34:24Z"
+  },
+  {
+    "title": "Cielo Finance Alternatives & Migration Guide (2027)",
+    "url": "https://www.coingecko.com/learn/cielo-finance-alternatives?locale=en",
+    "source": "CoinGecko",
+    "category": "Blockchain",
+    "published": "2026-12-30T07:44:06Z"
   },
   {
     "title": "Crypto Fear & Greed Index API: Current and Historical Data in Python",
@@ -385,11 +665,39 @@
     "published": "2026-12-29T07:02:53Z"
   },
   {
+    "title": "How Institutions and Research Organizations Use Coingecko Data in 2026",
+    "url": "https://www.coingecko.com/learn/institutions-using-coingecko-data-2026?locale=en",
+    "source": "CoinGecko",
+    "category": "Blockchain",
+    "published": "2026-12-30T09:09:15Z"
+  },
+  {
+    "title": "AI coding delivery: Speed up releases without adding risk",
+    "url": "https://www.harness.io/blog/accelerating-delivery-to-keep-up-with-ai-coding",
+    "source": "Harness Blog",
+    "category": "AI",
+    "published": "2026-12-28T00:00:00Z"
+  },
+  {
+    "title": "Ansible Best Practices: Playbooks, Roles, Secrets, Tests",
+    "url": "https://www.harness.io/blog/ansible-best-practices",
+    "source": "Harness Blog",
+    "category": "AI",
+    "published": "2026-12-29T00:00:00Z"
+  },
+  {
     "title": "Authentication vs Authorization: Key Differences & Examples",
     "url": "https://www.harness.io/blog/authentication-vs-authorization",
     "source": "Harness Blog",
     "category": "AI",
     "published": "2026-12-15T00:00:00Z"
+  },
+  {
+    "title": "AI SRE postmortems: automate post-incident reviews",
+    "url": "https://www.harness.io/blog/automate-post-incident-reviews-with-harness-ai-sre",
+    "source": "Harness Blog",
+    "category": "AI",
+    "published": "2026-12-29T22:40:00Z"
   },
   {
     "title": "Generic Packages in Harness: Private Artifact Repositories",
@@ -404,5 +712,19 @@
     "source": "Harness Blog",
     "category": "AI",
     "published": "2026-12-22T00:00:00Z"
+  },
+  {
+    "title": "BN254 Elliptic Curve Warning: OpenZeppelin's Analysis and What to Do Next",
+    "url": "https://www.openzeppelin.com/news/bn254-warning-what-to-do-next",
+    "source": "OpenZeppelin",
+    "category": "Security",
+    "published": "2026-12-21T17:28:01Z"
+  },
+  {
+    "title": "ONCHAINID Diff Security Audit",
+    "url": "https://www.openzeppelin.com/news/onchainid-diff-security-audit",
+    "source": "OpenZeppelin",
+    "category": "Security",
+    "published": "2026-12-29T20:02:44Z"
   }
 ]
