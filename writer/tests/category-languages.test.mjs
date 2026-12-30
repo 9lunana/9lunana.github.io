@@ -111,6 +111,9 @@ test("administrator saves English and Korean names independently and changes sel
     async () => true
   );
   await manager.load();
+  const filter = document.getElementById("category-filter");
+  filter.value = "study-log/dev";
+  assert.equal(filter.selectedOptions[0].textContent, "개발 연구 / 코드");
   const rows = document.querySelectorAll(".category-row");
   const parent = rows[0].querySelectorAll("input");
   const child = rows[1].querySelectorAll("input");
@@ -121,6 +124,9 @@ test("administrator saves English and Korean names independently and changes sel
   assert.ok(parent[2].readOnly && child[2].readOnly);
   document.getElementById("settings-save").click();
   const payload = await saved;
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(filter.value, "study-log/dev");
+  assert.equal(filter.selectedOptions[0].textContent, "한국어 변경 / 코드");
   assert.equal(payload.settings.categories[0].name, "Engineering");
   assert.equal(payload.settings.categories[0].name_ko, "한국어 변경");
   assert.equal(payload.settings.categories[0].children[0].name, "English edit");

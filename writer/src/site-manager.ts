@@ -113,7 +113,16 @@ export function siteManager(
     settings = validateSettings(snapshot.settings);
     sha = snapshot.sha;
     usage = snapshot.usage;
-    savedPaths = new Set(categoryOptions(settings).map((item) => item.value));
+    const categories = categoryOptions(settings, "ko");
+    savedPaths = new Set(categories.map((item) => item.value));
+    const filter = el<HTMLSelectElement>("category-filter");
+    const selected = filter.value;
+    filter.replaceChildren(
+      new Option("모든 카테고리", ""),
+      ...categories.map(({ label, value }) => new Option(value.includes("/") ? label : `${label} 전체`, value))
+    );
+    if (savedPaths.has(selected)) filter.value = selected;
+    else if (selected) filter.dispatchEvent(new filter.ownerDocument.defaultView!.Event("change"));
     changed = false;
     render();
     refreshOptions();

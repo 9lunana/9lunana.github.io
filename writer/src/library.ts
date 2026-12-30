@@ -4,6 +4,7 @@ export const tabs = ["draft", "post", "unpublished", "trash", "orphan"] as const
 export type LibraryTab = (typeof tabs)[number];
 
 export interface DraftSummary {
+  category: string;
   schedule?: PublicationSchedule;
   id: string;
   title: string;
@@ -18,6 +19,7 @@ export interface DraftSummary {
 }
 
 export interface PostSummary {
+  category: string;
   path: string;
   sha: string;
   title: string;
@@ -37,6 +39,7 @@ export function changeLabel(post?: PostSummary, draft?: DraftSummary): string {
 }
 
 interface LibraryEntry {
+  category: string;
   title: string;
   language: string;
   path?: string | null;
@@ -53,14 +56,11 @@ export function libraryEntries(tab: LibraryTab, drafts: DraftSummary[], posts: P
       .filter((post) => post.published)
       .map((post) => ({
         title: post.title,
+        category: post.category,
         path: post.path,
         language: post.language,
         draft: byPath.get(post.path),
-        detail: post.path
-          .split("/")
-          .slice(1, -1)
-          .filter((folder) => folder !== "en" && folder !== "ko")
-          .join(" / "),
+        detail: post.category?.replaceAll("/", " / ") ?? "",
         change: changeLabel(post, byPath.get(post.path)),
       }));
 
@@ -76,6 +76,7 @@ export function libraryEntries(tab: LibraryTab, drafts: DraftSummary[], posts: P
     const state = !draft.sourcePath ? "초안" : draft.published && tab === "trash" ? "발행 글의 수정본" : orphan ? "원본 확인 필요" : "발행 취소";
     entries.push({
       title: draft.title,
+      category: draft.category,
       path: draft.sourcePath,
       language: draft.language,
       draft,
@@ -85,7 +86,7 @@ export function libraryEntries(tab: LibraryTab, drafts: DraftSummary[], posts: P
   if (tab === "unpublished") {
     for (const post of posts ?? []) {
       if (!post.published && !byPath.has(post.path) && !trashedPaths.has(post.path))
-        entries.push({ title: post.title, path: post.path, language: post.language, detail: "발행 취소" });
+        entries.push({ title: post.title, category: post.category, path: post.path, language: post.language, detail: "발행 취소" });
     }
   }
   return entries;

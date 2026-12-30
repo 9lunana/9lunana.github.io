@@ -99,6 +99,7 @@ const date = element<HTMLInputElement>("date");
 const language = element<HTMLSelectElement>("content-language");
 const translation = element<HTMLInputElement>("translation-key");
 const languageFilter = element<HTMLSelectElement>("language-filter");
+const categoryFilter = element<HTMLSelectElement>("category-filter");
 const slug = element<HTMLInputElement>("slug");
 let csrf = "";
 let current: Draft | null = null;
@@ -211,6 +212,7 @@ async function selectCollection(kind: ContentCollection): Promise<boolean> {
     drafts = result.drafts;
     trashedPaths = new Set(result.trashedPaths);
     element<HTMLInputElement>("search").value = "";
+    categoryFilter.value = "";
     element("editor").hidden = true;
     element("empty").hidden = false;
     configureCollection(kind, { category, description });
@@ -536,6 +538,7 @@ async function save(): Promise<void> {
       drafts.unshift({
         id: saved.id,
         title: snapshot.title,
+        category: saved.document.category,
         language: documentLanguage(saved.document),
         sourcePath: null,
         sourceSha: null,
@@ -549,6 +552,7 @@ async function save(): Promise<void> {
     const entry = drafts.find((item) => item.id === id);
     if (entry) {
       entry.title = snapshot.title;
+      entry.category = saved.document.category;
       entry.language = documentLanguage(saved.document);
       entry.updated = saved.updated;
       entry.version = saved.version;
@@ -900,14 +904,23 @@ function updateDocumentState() {
 function renderList() {
   updateDocumentState();
   const search = element<HTMLInputElement>("search").value.trim().toLowerCase();
+  const selectedCategory = selectedCollection === "blog" ? categoryFilter.value : "";
+  const selectedLanguage = languageFilter.value;
   const container = element("post-list");
   container.replaceChildren();
   const lists = tabs.map((tab) => {
     const items = libraryEntries(tab, tab === "trash" ? trashDrafts : drafts, posts, trashedPaths);
     const button = element(tab + "-tab");
-    button.querySelector("span")!.textContent = String(items.length);
     button.hidden = tab === "orphan" && !items.length && libraryTab !== tab;
-    return items;
+    const matches = items.filter((item) => {
+      if (selectedLanguage !== "all" && item.language !== selectedLanguage) return false;
+      if (selectedCategory && item.category !== selectedCategory && !item.category?.startsWith(`${selectedCategory}/`)) return false;
+      return (
+        !search || `${item.title} ${item.draft?.title ?? ""} ${item.path ?? ""} ${item.detail} ${item.change ?? ""}`.toLowerCase().includes(search)
+      );
+    });
+    button.querySelector("span")!.textContent = String(matches.length);
+    return matches;
   });
   const entries = lists[tabs.indexOf(libraryTab)];
   const note = element("library-note");
@@ -919,12 +932,10 @@ function renderList() {
         : "";
   note.hidden = !note.textContent;
   for (const item of entries) {
-    if (languageFilter.value !== "all" && item.language !== languageFilter.value) continue;
-    if (!`${item.title} ${item.draft?.title ?? ""} ${item.path ?? ""} ${item.detail} ${item.change ?? ""}`.toLowerCase().includes(search)) continue;
     const label = document.createElement("strong");
     label.textContent = item.title || `제목 없는 ${contentLabels[selectedCollection]}`;
     const detail = document.createElement("small");
-    detail.textContent = [languageFilter.value === "all" && (item.language === "ko" ? "한국어" : "English"), item.detail].filter(Boolean).join(" · ");
+    detail.textContent = [selectedLanguage === "all" && (item.language === "ko" ? "한국어" : "English"), item.detail].filter(Boolean).join(" · ");
     if (libraryTab === "trash" && item.draft) {
       const { id, version } = item.draft;
       const row = document.createElement("div");
@@ -965,7 +976,7 @@ function renderList() {
     const empty = document.createElement("p");
     empty.className = "muted";
     empty.textContent =
-      search || languageFilter.value !== "all"
+      search || selectedLanguage !== "all" || selectedCategory
         ? "조건에 맞는 항목이 없습니다."
         : libraryTab === "trash"
           ? "휴지통이 비어 있습니다."
@@ -1019,6 +1030,7 @@ async function openPost(path: string) {
   }
 }
 languageFilter.addEventListener("change", renderList);
+categoryFilter.addEventListener("change", renderList);
 language.addEventListener("change", () => {
   manager.refreshCategories();
 });
@@ -1073,6 +1085,7 @@ for (const tab of tabs) element(tab + "-tab").addEventListener("click", () => vo
 function resetLibraryFilters() {
   element<HTMLInputElement>("search").value = "";
   languageFilter.value = "all";
+  categoryFilter.value = "";
 }
 element("new-post").addEventListener(
   "click",

@@ -104,7 +104,9 @@ before(async () => {
             truncated: false,
             tree: [
               { path: sourcePath, sha: sourceRevision, type: "blob" },
-              ...Array.from(noticeSources.keys(), (path) => ({ path, sha: originalSha, type: "blob" })),
+              ...Array.from(noticeSources.keys())
+                .filter((path) => path !== sourcePath)
+                .map((path) => ({ path, sha: originalSha, type: "blob" })),
               { path: bookPath, sha: originalSha, type: "blob" },
               { path: projectPath, sha: originalSha, type: "blob" },
               { path: aboutPath, sha: originalSha, type: "blob" },
@@ -561,11 +563,20 @@ test("category edits retain the original file and record old category routes", a
   });
   assert.equal(updated.status, 200);
   const saved = await updated.json();
+  const drafts = await (await request("/api/drafts?collection=blog")).json();
+  assert.equal(drafts.drafts.find((draft) => draft.id === fresh.id).category, "life-thoughts/retrospect");
+  const liveCategory = async () =>
+    (await (await request("/api/posts?collection=blog")).json()).posts.find((post) => post.path === sourcePath).category;
+  assert.equal(await liveCategory(), "study-log/dev");
   const published = await request(`/api/drafts/${fresh.id}/publish`, { method: "POST", data: { version: saved.version } });
   assert.equal(published.status, 200);
   const result = await published.json();
   assert.equal(result.path, sourcePath);
   assert.equal(result.draft.document.category, "life-thoughts/retrospect");
+  // Make the next mocked GitHub read return the Markdown actually written by the Worker.
+  noticeSources.set(sourcePath, calls.findLast((call) => call.path.endsWith("/git/blobs")).data.content);
+  sourceRevision = result.draft.document.sourceSha;
+  assert.equal(await liveCategory(), "life-thoughts/retrospect");
   assert.deepEqual(result.draft.document.metadata.categories, ["life-thoughts/retrospect"]);
   assert.ok(result.draft.document.metadata.legacy_categories.includes("study-log/dev"));
 });

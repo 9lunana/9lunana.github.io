@@ -156,6 +156,7 @@ async function setup({ publishedNotices = [] } = {}) {
             path: kind === "books" ? "_books/book.md" : "_posts/study-log/post.md",
             sha: "fixture",
             title: kind === "books" ? "book title" : "post title",
+            category: kind === "blog" ? "study-log" : "",
             language: "en",
             published: true,
             contentHash: "original",
@@ -172,6 +173,7 @@ async function setup({ publishedNotices = [] } = {}) {
           .map((d) => ({
             id: d.id,
             title: d.document.title,
+            category: d.document.category,
             language: d.document.metadata.lang,
             sourcePath: d.document.sourcePath,
             sourceSha: d.document.sourceSha,
@@ -398,6 +400,43 @@ test("changing the shared blog slug and changing a draft language survive saving
   filter.value = "en";
   filter.dispatchEvent(new dom.window.Event("change"));
   assert.equal(document.querySelectorAll("#post-list .post-item").length, 0);
+});
+
+test("category filters follow saved edits, combine with search and language, and stay out of other collections", async () => {
+  const ui = await setup();
+  const filter = document.getElementById("category-filter");
+  const choose = (id, value) => {
+    const field = document.getElementById(id);
+    field.value = value;
+    field.dispatchEvent(new dom.window.Event("change"));
+  };
+  const count = () => document.querySelector("#draft-tab span").textContent;
+  await ui.click("new-post");
+  ui.edit("title", "My notes");
+  ui.edit("category", "study-log/dev");
+  await ui.click("save");
+  choose("category-filter", "study-log/english");
+  assert.equal(count(), "0");
+  assert.match(document.getElementById("post-list").textContent, /조건에 맞는 항목이 없습니다/);
+  assert.equal(document.getElementById("category").value, "study-log/dev");
+  ui.edit("category", "study-log/english");
+  await ui.click("save");
+  assert.equal(count(), "1");
+  choose("category-filter", "study-log");
+  ui.edit("search", "NOTES");
+  assert.equal(count(), "1");
+  choose("language-filter", "ko");
+  assert.equal(count(), "0");
+  choose("language-filter", "all");
+  assert.equal(count(), "1");
+  await ui.click("manage-books");
+  assert.equal(filter.hidden, true);
+  await ui.click("manage-projects");
+  assert.equal(filter.hidden, true);
+  await ui.click("manage-posts");
+  assert.equal(filter.hidden, false);
+  assert.equal(filter.value, "");
+  assert.equal(count(), "1");
 });
 
 test("project details save and publish while retaining legacy data across collection switches", async () => {

@@ -106,6 +106,49 @@ test("admin navigation and mobile save actions fit at small and desktop widths",
   await expect(page.locator("#save-status")).toHaveText("모든 변경사항 저장됨");
 });
 
+test("admin filters published posts, withdrawn posts and trash by their current category", async ({ page }) => {
+  const base = { language: "ko", published: true, updated: "2026-12-07", version: 1 };
+  await page.route("**/api/posts?collection=blog", (route) =>
+    route.fulfill({
+      json: {
+        posts: [
+          { ...base, title: "개발 기록", category: "study-log/dev", path: "_posts/ko/money-talk/stock/old.md" },
+          { ...base, title: "영어 기록", category: "study-log/english", path: "_posts/ko/study-log/english/lesson.md", language: "en" },
+          { ...base, title: "주식 기록", category: "money-talk/stock", path: "_posts/ko/money-talk/stock/sale.md" },
+          { ...base, title: "개발 메모", category: "study-log/dev", path: "_posts/ko/study-log/dev/memo.md", published: false },
+        ],
+      },
+    })
+  );
+  await page.route("**/api/drafts?collection=blog&trash=1", (route) =>
+    route.fulfill({
+      json: { drafts: [{ ...base, id: "deleted", title: "삭제한 글", category: "study-log/dev", sourcePath: null }], trashedPaths: [] },
+    })
+  );
+  await login(page);
+  await page.locator("#post-tab").click();
+  const filter = page.getByRole("combobox", { name: "목록 카테고리" });
+  const titles = page.locator("#post-list strong");
+  await filter.selectOption({ label: "공부 기록 전체" });
+  await expect(titles).toHaveText(["개발 기록", "영어 기록"]);
+  await page.locator("#language-filter").selectOption("ko");
+  await expect(titles).toHaveText(["개발 기록"]);
+  await page.locator("#search").fill("주식");
+  await expect(page.locator("#post-tab span")).toHaveText("0");
+  await page.locator("#search").clear();
+  await page.locator("#language-filter").selectOption("all");
+  await filter.selectOption("study-log/dev");
+  await expect(titles).toHaveText(["개발 기록"]);
+  await page.locator("#unpublished-tab").click();
+  await expect(titles).toHaveText(["개발 메모"]);
+  await page.locator("#trash-tab").click();
+  await expect(titles).toHaveText(["삭제한 글"]);
+  await filter.selectOption("money-talk");
+  await expect(titles).toHaveCount(0);
+  await filter.selectOption("");
+  await expect(titles).toHaveCount(1);
+});
+
 test("admin separates moved and unpublished posts and prevents duplicate addresses", async ({ page }) => {
   const base = { language: "en", title: "Moved", updated: "2026-12-07", version: 1 };
   await page.route("**/api/drafts?collection=blog", (route) =>

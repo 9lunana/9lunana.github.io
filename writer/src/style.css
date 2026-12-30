@@ -149,12 +149,21 @@ body:has(#login-screen:not([hidden])) {
   flex-direction: column;
   gap: 0.8rem;
 }
-.library-heading,
-.library-filters {
+.library-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+}
+.library-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+.library-filters #category-filter {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
 }
 .library-heading h2 {
   margin: 0;

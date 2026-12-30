@@ -317,6 +317,7 @@ async function route(request: Request, env: Env): Promise<Response> {
     const files = repo.files.filter((file) => file.type === "blob" && isContentPath(file.path) && pathCollection(file.path) === collection);
     const posts = (await readDocuments(env, user.token, repo, files)).map((doc) => ({
       ...publicationInfo(doc),
+      category: doc.category,
       publicPath: publicPath(doc),
       sha: doc.sourceSha,
       title: doc.title,
@@ -356,6 +357,7 @@ async function route(request: Request, env: Env): Promise<Response> {
           id: row.id,
           schedule: scheduleInfo(row),
           title: doc.title,
+          category: doc.category,
           sourcePath: doc.sourcePath,
           sourceSha: doc.sourceSha,
           contentHash: doc.sourcePath && !trash ? contentHash(doc) : undefined,
