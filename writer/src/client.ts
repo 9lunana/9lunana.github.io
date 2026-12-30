@@ -170,12 +170,14 @@ const attachments = mediaManager({
     status("미사용 첨부 이미지를 삭제했습니다.");
   },
   imageSrc,
-  release: (source) => {
-    void mediaUrls.get(source)?.then((url) => URL.revokeObjectURL(url));
-    mediaUrls.delete(source);
-  },
+  release: releaseMedia,
   report,
 });
+
+function releaseMedia(source: string) {
+  void mediaUrls.get(source)?.then((url) => URL.revokeObjectURL(url));
+  mediaUrls.delete(source);
+}
 
 function setSwitching(value: boolean) {
   switching = value;
@@ -854,7 +856,8 @@ function setLibraryTab(tab: LibraryTab) {
     element("empty-heading").textContent = { trash: "휴지통", post: "발행된 콘텐츠", draft: "초안", unpublished: "발행 취소", orphan: "원본 확인" }[
       tab
     ];
-    element("empty-description").textContent = tab === "trash" ? "되돌릴 항목의 복원 버튼을 선택하세요." : "목록에서 편집할 항목을 선택하세요.";
+    element("empty-description").textContent =
+      tab === "trash" ? "목록에서 작업본을 복원하거나 완전히 삭제할 수 있습니다." : "목록에서 편집할 항목을 선택하세요.";
   }
 }
 function fetchDrafts(kind: ContentCollection, trash = false) {
@@ -937,7 +940,7 @@ function renderList() {
     const detail = document.createElement("small");
     detail.textContent = [selectedLanguage === "all" && (item.language === "ko" ? "한국어" : "English"), item.detail].filter(Boolean).join(" · ");
     if (libraryTab === "trash" && item.draft) {
-      const { id, version } = item.draft;
+      const draft = item.draft;
       const row = document.createElement("div");
       row.className = "post-item trash-item";
       const text = document.createElement("div");
@@ -946,8 +949,18 @@ function renderList() {
       restore.type = "button";
       restore.textContent = "복원";
       restore.setAttribute("aria-label", `${label.textContent} 복원`);
-      restore.addEventListener("click", () => void restoreDraft(id, version).catch(report));
-      row.append(text, restore);
+      restore.addEventListener("click", () => void restoreDraft(draft.id, draft.version).catch(report));
+      const purge = document.createElement("button");
+      purge.type = "button";
+      purge.className = "purge";
+      purge.textContent = "완전 삭제";
+      purge.setAttribute("aria-label", `${label.textContent} 완전 삭제`);
+      purge.setAttribute("aria-haspopup", "dialog");
+      purge.addEventListener("click", () => confirmPurge(draft, label.textContent!, detail.textContent!));
+      const actions = document.createElement("div");
+      actions.className = "trash-actions";
+      actions.append(restore, purge);
+      row.append(text, actions);
       container.append(row);
       continue;
     }
@@ -998,6 +1011,52 @@ async function openDraft(id: string) {
     showDraft(await api<Draft>(`/api/drafts/${id}`));
   } finally {
     setSwitching(false);
+  }
+}
+const purgeDialog = element<HTMLDialogElement>("purge-dialog");
+function confirmPurge(draft: DraftSummary, name: string, detail: string) {
+  if (locked || switching || purgeDialog.open || libraryTab !== "trash") return;
+  element("purge-title").textContent = name;
+  element("purge-detail").textContent = detail;
+  element("purge-warning").textContent = draft.attachmentCount
+    ? `이 작업본과 비공개 첨부 이미지 ${draft.attachmentCount}개를 삭제하면 관리자 화면에서 복원할 수 없습니다.`
+    : "이 작업본을 삭제하면 관리자 화면에서 복원할 수 없습니다.";
+  element("purge-scope").textContent =
+    draft.sourcePath && !draft.published
+      ? "GitHub 원본과 공개 이미지는 유지됩니다. 원본은 ‘발행 취소’ 목록에 다시 표시될 수 있습니다."
+      : "GitHub 원본과 공개 이미지는 그대로 유지됩니다.";
+  purgeDialog.returnValue = "";
+  purgeDialog.addEventListener(
+    "close",
+    () => {
+      if (purgeDialog.returnValue === "purge") void purgeDraft(draft).catch(report);
+    },
+    { once: true }
+  );
+  purgeDialog.showModal();
+}
+async function purgeDraft({ id, version, trashedAt }: DraftSummary) {
+  if (locked || switching || libraryTab !== "trash") return;
+  setSwitching(true);
+  setLocked(true);
+  try {
+    const result = await api<{ mediaIds: string[] }>(`/api/drafts/${id}/purge`, { method: "DELETE", body: JSON.stringify({ version, trashedAt }) });
+    for (const mediaId of result.mediaIds) releaseMedia(`/api/media/${mediaId}`);
+    trashDrafts = trashDrafts.filter((item) => item.id !== id);
+    renderList();
+    try {
+      await refreshLibrary();
+      status("작업본을 완전히 삭제했습니다.");
+    } catch {
+      status("작업본을 완전히 삭제했습니다. 목록을 갱신하려면 새로고침해 주세요.");
+    }
+  } catch (error) {
+    if (error instanceof ApiError && [404, 409].includes(error.status)) await refreshLibrary();
+    throw error;
+  } finally {
+    setLocked(false);
+    setSwitching(false);
+    element("trash-tab").focus({ preventScroll: true });
   }
 }
 async function restoreDraft(id: string, version: number) {

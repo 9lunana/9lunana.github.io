@@ -54,6 +54,7 @@ interface Session {
 }
 interface DraftRow extends Partial<PublicationSchedule> {
   id: string;
+  attachment_count?: number;
   document: string;
   version: number;
   updated: string;
@@ -163,6 +164,24 @@ async function getDraft(env: Env, id: string, includeTrash = false): Promise<Dra
   const row = await env.DB.prepare(`SELECT drafts.*, ${scheduleColumns} FROM drafts ${scheduleJoin} WHERE id = ?`).bind(id).first<DraftRow>();
   if (!row || (row.deleted_at && !includeTrash)) throw new HttpError(404, "초안을 찾을 수 없습니다.");
   return row;
+}
+
+async function purgeDraft(env: Env, row: DraftRow, data: Record<string, unknown>) {
+  if (!row.deleted_at || row.version !== data.version || row.deleted_at !== data.trashedAt)
+    throw new HttpError(409, "휴지통 상태가 변경되었습니다. 목록을 다시 확인해 주세요.");
+
+  // A stale guard matches zero rows without raising a SQL error. Gate every write in the batch.
+  const eligible = `id = ? AND version = ? AND deleted_at = ? AND publishing <= ? AND ${unscheduled}`;
+  const target = `SELECT id FROM drafts WHERE ${eligible}`;
+  const args = [row.id, row.version, row.deleted_at, Date.now()];
+  const [, media, deleted] = await env.DB.batch<{ id: string }>([
+    env.DB.prepare(`DELETE FROM publication_schedule WHERE state = 'failed' AND draft_id IN (${target})`).bind(...args),
+    // media_chunks references media with ON DELETE CASCADE.
+    env.DB.prepare(`DELETE FROM media WHERE draft_id IN (${target}) RETURNING id`).bind(...args),
+    env.DB.prepare(`DELETE FROM drafts WHERE ${eligible} RETURNING id`).bind(...args),
+  ]);
+  if (!deleted.results.length) throw new HttpError(409, "휴지통 상태가 변경되었거나 발행 중입니다. 목록을 다시 확인해 주세요.");
+  return json({ id: row.id, mediaIds: media.results.map((file) => file.id) });
 }
 
 async function route(request: Request, env: Env): Promise<Response> {
@@ -341,9 +360,10 @@ async function route(request: Request, env: Env): Promise<Response> {
   if (path === "/api/drafts" && request.method === "GET") {
     const collection = contentCollection(url.searchParams.get("collection") ?? "blog");
     const trash = url.searchParams.get("trash") === "1";
+    const attachments = trash ? ", (SELECT COUNT(*) FROM media WHERE draft_id = drafts.id) AS attachment_count" : "";
     // Keep old working copies visible while reading full documents in bounded batches.
     const query = env.DB.prepare(
-      `SELECT drafts.*, ${scheduleColumns} FROM drafts ${scheduleJoin} WHERE id > ?
+      `SELECT drafts.*, ${scheduleColumns}${attachments} FROM drafts ${scheduleJoin} WHERE id > ?
        AND COALESCE(json_extract(document, '$.collection'), 'blog') = ? AND deleted_at IS ${trash ? "NOT " : ""}NULL ORDER BY id LIMIT ?`
     );
     const batchSize = 50;
@@ -364,6 +384,7 @@ async function route(request: Request, env: Env): Promise<Response> {
           updated: row.updated,
           version: row.version,
           trashedAt: row.deleted_at,
+          attachmentCount: row.attachment_count,
           language: documentLanguage(doc),
           published: Boolean(doc.sourcePath) && doc.metadata.draft !== true,
         });
@@ -400,11 +421,13 @@ async function route(request: Request, env: Env): Promise<Response> {
     if (existing.document !== serialized) throw new HttpError(409, "이미 저장된 초안이 있습니다. 내용을 내려받고 목록에서 다시 열어 주세요.");
     return json({ id, document: doc, version: existing.version, updated: existing.updated });
   }
-  const match = path.match(/^\/api\/drafts\/([^/]+)(?:\/(publish|unpublish|media|restore|schedule|publication-preview)(?:\/([a-f0-9-]{36}))?)?$/);
+  const match = path.match(
+    /^\/api\/drafts\/([^/]+)(?:\/(publish|unpublish|media|restore|purge|schedule|publication-preview)(?:\/([a-f0-9-]{36}))?)?$/
+  );
   if (match) {
     const [, id, action, mediaId] = match;
     if (mediaId && action !== "media") throw new HttpError(404, "요청한 기능을 찾을 수 없습니다.");
-    const row = await getDraft(env, id, action === "restore");
+    const row = await getDraft(env, id, action === "restore" || action === "purge");
     if ((action === "schedule" || action === "publication-preview") && request.method === "GET")
       return json(
         (await publicationPreview(env, user.token, row, action === "publication-preview" && url.searchParams.get("action") === "unpublish")).preview
@@ -423,6 +446,7 @@ async function route(request: Request, env: Env): Promise<Response> {
     }
     if (request.method !== "GET" && (row.state === "pending" || row.state === "running"))
       throw new HttpError(409, "예약을 취소한 후 수정해 주세요. 발행 중에는 취소할 수 없습니다.");
+    if (action === "purge" && request.method === "DELETE") return purgeDraft(env, row, await input(request));
     if (!action && request.method === "DELETE") {
       const data = await input(request);
       const deletedAt = new Date().toISOString();
@@ -520,26 +544,24 @@ async function route(request: Request, env: Env): Promise<Response> {
       if (!bytes.length) throw new HttpError(400, "빈 이미지는 첨부할 수 없습니다.");
       const fileId = crypto.randomUUID();
       const filename = `${id}/${fileId}.${extensions[mime]}`;
+      // A slow upload can finish after the draft has been trashed or purged.
       const statements = [
-        env.DB.prepare("INSERT INTO media (id, draft_id, filename, mime, size, data) VALUES (?, ?, ?, ?, ?, ?)").bind(
-          fileId,
-          id,
-          filename,
-          mime,
-          bytes.length,
-          bytes.slice(0, MEDIA_CHUNK_SIZE).buffer
-        ),
+        env.DB.prepare(
+          `INSERT INTO media (id, draft_id, filename, mime, size, data)
+           SELECT ?, id, ?, ?, ?, ? FROM drafts WHERE id = ? AND deleted_at IS NULL AND publishing <= ? AND ${unscheduled} RETURNING id`
+        ).bind(fileId, filename, mime, bytes.length, bytes.slice(0, MEDIA_CHUNK_SIZE).buffer, id, Date.now()),
       ];
       for (let offset = MEDIA_CHUNK_SIZE, position = 1; offset < bytes.length; offset += MEDIA_CHUNK_SIZE, position++) {
         statements.push(
-          env.DB.prepare("INSERT INTO media_chunks (media_id, position, data) VALUES (?, ?, ?)").bind(
-            fileId,
+          env.DB.prepare("INSERT INTO media_chunks (media_id, position, data) SELECT id, ?, ? FROM media WHERE id = ?").bind(
             position,
-            bytes.slice(offset, offset + MEDIA_CHUNK_SIZE).buffer
+            bytes.slice(offset, offset + MEDIA_CHUNK_SIZE).buffer,
+            fileId
           )
         );
       }
-      await env.DB.batch(statements);
+      const [uploaded] = await env.DB.batch(statements);
+      if (!uploaded.results.length) throw new HttpError(409, "작업본 상태가 변경되어 이미지를 첨부할 수 없습니다.");
       return json({ url: `/api/media/${fileId}` }, 201);
     }
     if ((action === "publish" || action === "unpublish") && request.method === "POST") {

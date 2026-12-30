@@ -14,6 +14,7 @@ export interface DraftSummary {
   updated: string;
   version: number;
   trashedAt?: string | null;
+  attachmentCount?: number;
   published: boolean;
   contentHash?: string;
 }
@@ -72,7 +73,7 @@ export function libraryEntries(tab: LibraryTab, drafts: DraftSummary[], posts: P
       const destination = !draft.sourcePath ? "draft" : orphan ? "orphan" : (source?.published ?? draft.published) ? "post" : "unpublished";
       if (destination !== tab) continue;
     }
-    const date = new Date((tab === "trash" && draft.trashedAt) || draft.updated).toLocaleDateString("ko-KR");
+    const date = new Date((tab === "trash" && draft.trashedAt) || draft.updated);
     const state = !draft.sourcePath ? "초안" : draft.published && tab === "trash" ? "발행 글의 수정본" : orphan ? "원본 확인 필요" : "발행 취소";
     entries.push({
       title: draft.title,
@@ -80,7 +81,10 @@ export function libraryEntries(tab: LibraryTab, drafts: DraftSummary[], posts: P
       path: draft.sourcePath,
       language: draft.language,
       draft,
-      detail: tab === "trash" ? `${state} · 삭제일 ${date}` : [draft.sourcePath && state, date].filter(Boolean).join(" · "),
+      detail:
+        tab === "trash"
+          ? `${state} · 삭제일시 ${date.toLocaleString("ko-KR", { dateStyle: "medium", timeStyle: "medium", hour12: false })}`
+          : [draft.sourcePath && state, date.toLocaleDateString("ko-KR")].filter(Boolean).join(" · "),
     });
   }
   if (tab === "unpublished") {

@@ -122,7 +122,12 @@ test("admin filters published posts, withdrawn posts and trash by their current 
   );
   await page.route("**/api/drafts?collection=blog&trash=1", (route) =>
     route.fulfill({
-      json: { drafts: [{ ...base, id: "deleted", title: "삭제한 글", category: "study-log/dev", sourcePath: null }], trashedPaths: [] },
+      json: {
+        drafts: [
+          { ...base, id: "deleted", title: "삭제한 글", category: "study-log/dev", sourcePath: "_posts/ko/study-log/dev/old.md", published: false },
+        ],
+        trashedPaths: [],
+      },
     })
   );
   await login(page);
@@ -143,10 +148,67 @@ test("admin filters published posts, withdrawn posts and trash by their current 
   await expect(titles).toHaveText(["개발 메모"]);
   await page.locator("#trash-tab").click();
   await expect(titles).toHaveText(["삭제한 글"]);
+  await page.getByRole("button", { name: "삭제한 글 완전 삭제" }).click();
+  await expect(page.locator("#purge-scope")).toContainText("‘발행 취소’ 목록에 다시 표시될 수 있습니다");
+  await page.locator("#purge-dialog [value=cancel]").click();
   await filter.selectOption("money-talk");
   await expect(titles).toHaveCount(0);
   await filter.selectOption("");
   await expect(titles).toHaveCount(1);
+});
+
+test("permanent deletion requires a second explicit choice and only removes the selected trash item", async ({ page }) => {
+  await login(page);
+  const purgeRequests = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith("/purge")) purgeRequests.push(request);
+  });
+  const trash = async (name, withImage = false) => {
+    await newArticle(page, name);
+    if (withImage) {
+      await page.locator("#write-tab").click();
+      await page.locator("#image-file").setInputFiles("tests/browser/fixtures/small.png");
+      await expect(page.locator("#rich-body img")).toBeVisible();
+      await page.locator("#save").click();
+      await expect(page.locator("#save-status")).toHaveText("모든 변경사항 저장됨");
+    }
+    await page.locator("#delete-draft").click();
+    await page.locator('#delete-dialog [value="trash"]').click();
+    await expect(page.getByRole("button", { name: name + " 복원", exact: true })).toBeVisible();
+  };
+  await trash("trash-keep");
+  await trash("trash-purge", true);
+  const purge = page.getByRole("button", { name: "trash-purge 완전 삭제", exact: true });
+  const dialog = page.getByRole("dialog", { name: "이 작업본을 완전히 삭제할까요?" });
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 740 });
+    await purge.click();
+    await expect(dialog).toContainText("trash-purge");
+    await expect(dialog).toContainText("비공개 첨부 이미지 1개");
+    await expect(dialog).toContainText("복원할 수 없습니다");
+    await expect(dialog).toContainText("GitHub 원본");
+    await expect(dialog.getByRole("button", { name: "취소" })).toBeFocused();
+    expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await page.keyboard.press(width === 320 ? "Escape" : "Enter");
+    await expect(dialog).toBeHidden();
+    await expect(purge).toBeVisible();
+  }
+  expect(purgeRequests).toHaveLength(0);
+  await page.locator("#search").fill("trash-purge");
+  await purge.click();
+  await dialog.getByRole("button", { name: "완전 삭제" }).click();
+  await expect(page.locator("#save-status")).toHaveText("작업본을 완전히 삭제했습니다.");
+  await expect(page.locator("#search")).toHaveValue("trash-purge");
+  await expect(page.locator("#trash-tab span")).toHaveText("0");
+  expect(purgeRequests).toHaveLength(1);
+  expect(purgeRequests[0].method()).toBe("DELETE");
+  await page.reload();
+  await page.locator("#trash-tab").click();
+  const restore = page.getByRole("button", { name: "trash-keep 복원", exact: true });
+  await expect(restore).toBeVisible();
+  await expect(purge).toHaveCount(0);
+  await restore.click();
+  await expect(page.locator("#title")).toHaveValue("trash-keep");
 });
 
 test("admin separates moved and unpublished posts and prevents duplicate addresses", async ({ page }) => {

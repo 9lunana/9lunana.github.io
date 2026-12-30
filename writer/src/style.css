@@ -226,9 +226,41 @@ button[aria-pressed="true"] {
 }
 .library .trash-item {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 0.2rem;
+}
+.trash-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.trash-actions button {
+  padding: 0.45rem 0.25rem;
+  min-height: 2.5rem;
+  font-size: 0.82rem;
+}
+.trash-actions .purge {
+  color: var(--accent);
+}
+#purge-dialog {
+  width: min(28rem, 90vw);
+  padding: clamp(1rem, 4vw, 1.75rem);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+#purge-heading {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+#purge-detail {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.85rem;
+}
+#purge-dialog .dialog-actions {
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
 }
 .revision-label {
   display: inline-block;
@@ -239,9 +271,6 @@ button[aria-pressed="true"] {
   color: var(--accent);
   font-size: 0.75rem;
   font-weight: 600;
-}
-.trash-item button {
-  flex: none;
 }
 .post-item strong,
 .post-item small {

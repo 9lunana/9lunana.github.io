@@ -655,6 +655,20 @@
   </form>
 </dialog>
 
+<dialog id="purge-dialog" aria-labelledby="purge-heading" aria-describedby="purge-title purge-detail purge-warning purge-scope">
+  <form method="dialog">
+    <h2 id="purge-heading">이 작업본을 완전히 삭제할까요?</h2>
+    <strong id="purge-title"></strong>
+    <p id="purge-detail" class="muted"></p>
+    <p id="purge-warning"></p>
+    <p id="purge-scope"></p>
+    <div class="dialog-actions">
+      <button value="cancel" autofocus>취소</button>
+      <button value="purge" class="primary">완전 삭제</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="unpublish-dialog">
   <form method="dialog">
     <h2 id="unpublish-heading">이 콘텐츠의 발행을 취소할까요?</h2>

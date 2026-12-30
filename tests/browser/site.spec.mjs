@@ -756,6 +756,7 @@ test("linked notices publish saved revisions only after the joint confirmation",
   await publish();
   await page.locator("#add-translation").click();
   await expect(page.locator("#content-language")).toHaveValue("en");
+  await expect(page.locator("#editor")).toHaveAttribute("aria-busy", "false");
   await page.locator("#title").fill("Paired notice");
   await page.locator("#source-tab").click();
   await page.locator("#body").fill("English public text");

@@ -106,6 +106,8 @@ Publishing moves the entry to **발행됨**. Saved edits to a published document
 Use **초안 휴지통으로** or **수정본 휴지통으로** to move a private working copy to **휴지통**. Its **복원** button restores the document and private attachments. A restored revision appears alongside its published original in **발행됨**.
 Trash requires migration `0002_draft_trash.sql` before deploying the updated Worker. Deletion/restoration require the current revision and CSRF, and are blocked during publication.
 
+Choose **완전 삭제** on a single trash item and confirm to remove its private working copy, attachments, image chunks and any failed schedule from D1. The editor cannot restore it afterward. Published and withdrawn GitHub files, public images and existing backups are unaffected. A concurrent restore or a different trash revision invalidates the confirmation.
+
 ## Post editor
 
 In **글 목록**, combine **모든 카테고리** with the language and search filters. A parent category includes all of its children. Counts reflect the filtered results across tabs. Published posts use their live category until the edited category is published.

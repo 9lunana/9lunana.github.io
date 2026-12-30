@@ -1193,6 +1193,98 @@ test("trash preserves private attachments and the document, hides active access,
   assert.ok(!calls.some((call) => call.path.includes("/git/")));
 });
 
+test("purge requires the exact trash revision and atomically removes its private files, chunks and failed job", async () => {
+  const db = await mf.getD1Database("DB");
+  const value = await create();
+  const other = await create();
+  const url = `/api/drafts/${value.id}`;
+  const upload = async (draft, size) =>
+    (
+      await (
+        await request(`/api/drafts/${draft.id}/media`, {
+          method: "POST",
+          headers: { "Content-Type": "image/png" },
+          body: new Uint8Array(size).fill(137),
+        })
+      ).json()
+    ).url;
+  const image = await upload(value, 2 * 1024 * 1024 + 7);
+  const small = await upload(value, 4);
+  const untouched = await upload(other, 4);
+  const fileId = image.split("/").at(-1);
+  const inventory = () =>
+    db
+      .prepare(
+        `SELECT
+    (SELECT COUNT(*) FROM drafts WHERE id=?) AS drafts,
+    (SELECT COUNT(*) FROM media WHERE draft_id=?) AS images,
+    (SELECT COUNT(*) FROM media_chunks WHERE media_id=?) AS chunks,
+    (SELECT COUNT(*) FROM publication_schedule WHERE draft_id=?) AS jobs`
+      )
+      .bind(value.id, value.id, fileId, value.id)
+      .first();
+  const purge = (data, headers = {}) => request(url + "/purge", { method: "DELETE", data, headers });
+  calls = [];
+  assert.equal((await purge({ version: value.version, trashedAt: null })).status, 409);
+  const deleted = await (await request(url, { method: "DELETE", data: { version: value.version } })).json();
+  const list = await (await request("/api/drafts?trash=1")).json();
+  const item = list.drafts.find((d) => d.id === value.id);
+  assert.equal(item.attachmentCount, 2);
+  const data = { version: item.version, trashedAt: deleted.trashedAt };
+  assert.equal((await purge(data, { Cookie: "" })).status, 401);
+  assert.equal((await purge(data, { "X-CSRF-Token": "" })).status, 403);
+  assert.equal((await purge(data, { Origin: "https://example.org" })).status, 403);
+  assert.equal((await purge({ ...data, version: value.version })).status, 409);
+  assert.equal((await purge({ ...data, trashedAt: "stale" })).status, 409);
+  assert.equal((await purge({ version: item.version })).status, 409);
+  await db
+    .prepare("INSERT INTO publication_schedule (draft_id,version,due,state) VALUES(?,?,?, 'pending')")
+    .bind(value.id, item.version, Date.now())
+    .run();
+  assert.equal((await purge(data)).status, 409);
+  await db.prepare("UPDATE publication_schedule SET state='running' WHERE draft_id=?").bind(value.id).run();
+  assert.equal((await purge(data)).status, 409);
+  await db.prepare("UPDATE publication_schedule SET state='failed' WHERE draft_id=?").bind(value.id).run();
+  await db
+    .prepare("UPDATE drafts SET publishing=? WHERE id=?")
+    .bind(Date.now() + 60000, value.id)
+    .run();
+  assert.equal((await purge(data)).status, 409);
+  assert.deepEqual(await inventory(), { drafts: 1, images: 2, chunks: 2, jobs: 1 });
+  await db.prepare("UPDATE drafts SET publishing=0 WHERE id=?").bind(value.id).run();
+  // Force only the final statement to fail. The files and failed schedule must roll back too.
+  await db.prepare("CREATE TRIGGER block_purge BEFORE DELETE ON drafts BEGIN SELECT RAISE(ABORT, 'test blocked'); END").run();
+  try {
+    assert.equal((await purge(data)).status, 500);
+    assert.deepEqual(await inventory(), { drafts: 1, images: 2, chunks: 2, jobs: 1 });
+  } finally {
+    await db.prepare("DROP TRIGGER block_purge").run();
+  }
+  const result = await purge(data);
+  assert.equal(result.status, 200, await result.clone().text());
+  assert.deepEqual((await result.json()).mediaIds.sort(), [fileId, small.split("/").at(-1)].sort());
+  assert.deepEqual(await inventory(), { drafts: 0, images: 0, chunks: 0, jobs: 0 });
+  assert.equal((await purge(data)).status, 404);
+  assert.equal((await request(url + "/restore", { method: "POST", data })).status, 404);
+  assert.equal((await request(untouched)).status, 200);
+  assert.equal((await request(image)).status, 404);
+  assert.equal(calls.length, 0);
+});
+
+test("a trash confirmation cannot delete a copy restored or trashed again in a different tab", async () => {
+  const draft = await create();
+  const url = `/api/drafts/${draft.id}`;
+  const remove = (version) => request(url, { method: "DELETE", data: { version } });
+  const { trashedAt } = await (await remove(draft.version)).json();
+  const data = { version: draft.version + 1, trashedAt };
+  const purge = () => request(url + "/purge", { method: "DELETE", data });
+  const restored = await (await request(url + "/restore", { method: "POST", data })).json();
+  assert.equal((await purge()).status, 409);
+  assert.equal((await request(url)).status, 200);
+  assert.equal((await remove(restored.version)).status, 200);
+  assert.equal((await purge()).status, 409);
+});
+
 test("the library compares legacy working copies with the published content independently of revisions and key order", async () => {
   const path = "_posts/study-log/dev/2026-01-01-legacy-library.md";
   noticeSources.set(path, existing);
@@ -1229,6 +1321,14 @@ test("trashing a published working copy keeps GitHub content and refuses restora
   const trash = await (await request("/api/drafts?collection=books&trash=1")).json();
   const archived = trash.drafts.find((d) => d.id === opened.id);
   assert.equal((await request(`/api/drafts/${opened.id}/restore`, { method: "POST", data: { version: archived.version } })).status, 409);
+  calls = [];
+  const purge = await request(`/api/drafts/${opened.id}/purge`, {
+    method: "DELETE",
+    data: { version: archived.version, trashedAt: archived.trashedAt },
+  });
+  assert.equal(purge.status, 200);
+  assert.equal((await request(`/api/drafts/${fresh.id}`)).status, 200);
+  assert.equal(calls.length, 0, "purging a private revision must never modify GitHub");
 });
 
 test("publication rejects parent-only and unconfigured categories without modifying the draft or writing GitHub content", async () => {
