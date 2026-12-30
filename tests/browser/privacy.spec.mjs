@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const origin = "https://yonayonay.github.io";
+const origin = "https://9lunana.github.io";
 const tracker = "https://cloud.umami.is/script.js";
 const videoPath = "/ko/blog/category/useful-tips/in-canada/warren-and-billinaire/";
 const playerUrl = "https://www.youtube-nocookie.com/embed/2MHIcabnjrA?start=5171";

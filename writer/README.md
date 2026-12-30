@@ -9,7 +9,7 @@ serves a compatible standalone editor for older links.
 - Cloudflare account: see `account_id` in [wrangler.jsonc](wrangler.jsonc).
 - Worker: `nefertt-writer`.
 - D1 database: `nefertt-writer` (`7106355a-00d4-492d-8b33-c5a7c919ab83`).
-- GitHub repository and publication branch: `yonayonay/yonayonay.github.io`, `main`.
+- GitHub repository and publication branch: `9lunana/9lunana.github.io`, `main`.
 - Allowed GitHub user ID: `170924802`. Authorization uses this immutable ID rather than the account name.
 - [Manage the GitHub OAuth app](https://github.com/settings/applications/3918864).
 
@@ -33,7 +33,7 @@ The app requests the GitHub `public_repo` scope so the owner can publish to this
 
 ## Development and verification
 
-The npm packages are `yonayonay-astro-site` in `astro/` and `yonayonay-writer` in `writer/`. The Worker and D1 database both keep the name `nefertt-writer`.
+The npm packages are `9lunana-astro-site` in `astro/` and `9lunana-writer` in `writer/`. The Worker and D1 database both keep the name `nefertt-writer`.
 
 Run these commands from the repository root.
 
@@ -66,6 +66,10 @@ The editor at `/admin/` uses the default Worker URL in [admin.astro](../astro/sr
 To override it, set the repository Actions variable `PUBLIC_WRITER_URL`. The deployment workflow passes it to Astro.
 The Worker allows API requests only from its own origin and the origin configured in `SITE_URL`.
 Never put the GitHub Client Secret or the session secret in a `PUBLIC_` variable.
+
+When renaming the GitHub account or repository, update [the public site URL](../shared/site.json), the editor links in [editor.html](src/editor.html)
+and the Worker's `SITE_URL` and `GITHUB_REPOSITORY` together. Deploy both the Worker and the site. The OAuth callback stays on the Worker domain.
+Cancel pending publications before a rename and schedule them again afterward because each authorization is tied to the repository name.
 
 ## Saving and publication
 

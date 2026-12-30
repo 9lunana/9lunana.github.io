@@ -1,4 +1,5 @@
 import { element } from "./workspace-ui";
+import { siteUrl } from "../../shared/site.json";
 
 type Deployment = { commit: string; workflowUrl: string; path?: string; started: number };
 type Progress = { state: "queued" | "building" | "publishing" | "live" | "failed" | "superseded"; run?: string; reason?: string; runId?: number };
@@ -73,8 +74,8 @@ export function deploymentTracker(api: <T>(path: string, init?: RequestInit) => 
     open.hidden = true;
     run.textContent = "배포 기록";
     run.href = item.workflowUrl;
-    const destination = new URL(item.path || "/", "https://yonayonay.github.io");
-    open.href = destination.origin === "https://yonayonay.github.io" ? destination.href : "https://yonayonay.github.io/";
+    const destination = new URL(item.path || "/", siteUrl);
+    open.href = destination.origin === siteUrl ? destination.href : `${siteUrl}/`;
     open.textContent = item.path ? "발행된 페이지 보기" : "사이트 보기";
     message.textContent = labels.queued;
     void update();

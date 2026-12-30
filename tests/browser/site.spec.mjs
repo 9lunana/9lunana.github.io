@@ -166,7 +166,7 @@ test.describe("mobile RSS subscriptions", () => {
   for (const prefix of ["/ko/", "/"]) {
     test(`RSS links, copying and manual fallback for ${prefix}`, async ({ page, request }) => {
       const feed = `${prefix}rss.xml`;
-      const url = new URL(feed, "https://yonayonay.github.io").href;
+      const url = new URL(feed, "https://9lunana.github.io").href;
       const korean = prefix === "/ko/";
       const label = korean ? "RSS 구독" : "Subscribe via RSS";
       await page.addInitScript(() => {

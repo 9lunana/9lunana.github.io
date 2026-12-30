@@ -2,6 +2,7 @@ import { Marked } from "marked";
 import DOMPurify from "dompurify";
 import Turndown from "turndown";
 import { pixelWidth, youtubeFrameAttributes, youtubeVideo } from "../../shared/youtube.mjs";
+import { siteUrl } from "../../shared/site.json";
 
 // Marked emits block-level text instead of paragraphs inside tight lists.
 function renderVideoParagraph(token: { text: string; tokens?: unknown[] }): string | false {
@@ -42,7 +43,7 @@ converter.addRule("styledBlock", {
 export function safeLink(value: string): boolean {
   if (!value || /[\u0000-\u001f\u007f]/.test(value)) return false;
   try {
-    const url = new URL(value, "https://yonayonay.github.io");
+    const url = new URL(value, siteUrl);
     return ["http:", "https:", "mailto:"].includes(url.protocol) && !url.username && !url.password;
   } catch {
     return false;

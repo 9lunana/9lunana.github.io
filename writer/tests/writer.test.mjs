@@ -5,6 +5,8 @@ import { readFile, mkdir } from "node:fs/promises";
 import { build } from "esbuild";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import prettier from "prettier";
+import { unstable_readConfig as readConfig } from "wrangler";
+import site from "../../shared/site.json" with { type: "json" };
 
 const origin = "https://writer.example.com";
 const originalSha = "a".repeat(40);
@@ -20,7 +22,7 @@ let aboutContent;
 const bookContent =
   "---\ntitle: Existing book\ndate: 2026-01-07\nauthor: Original author\ncover: assets/img/book_covers/세상에서_가장_쉬운_본질육아.png\nisbn: 7539967447\ncategories: parenting education\nfinished: 2025-07-14\nstars: 3\nstatus: Finished\ncustom_marker: keep-this\n---\n\nOriginal book review.\n";
 const projectContent =
-  "---\ntitle: Existing project\ndescription: Project summary\nimg: assets/img/prof_pic.jpg\nimportance: 1\ncategory: website\nstatus: In progress\nperiod: 2026\nrole: Personal project\nstack: [Astro, TypeScript]\nhighlights: [Original highlight]\nlessons: [Original lesson]\nlinks: [{label: Repository, url: 'https://github.com/yonayonay/yonayonay.github.io'}]\nrelated_publications: false\n---\n\nOriginal project body.\n";
+  "---\ntitle: Existing project\ndescription: Project summary\nimg: assets/img/prof_pic.jpg\nimportance: 1\ncategory: website\nstatus: In progress\nperiod: 2026\nrole: Personal project\nstack: [Astro, TypeScript]\nhighlights: [Original highlight]\nlessons: [Original lesson]\nlinks: [{label: Repository, url: 'https://github.com/9lunana/9lunana.github.io'}]\nrelated_publications: false\n---\n\nOriginal project body.\n";
 let mf;
 let model;
 let ownerId = 170924802;
@@ -66,6 +68,7 @@ before(async () => {
     external: ["node:crypto"],
     target: "es2022",
   });
+  const { vars } = readConfig({ config: "wrangler.jsonc" });
   mf = new Miniflare(
     convertV4MiniflareOptions({
       modules: true,
@@ -73,10 +76,10 @@ before(async () => {
       compatibilityDate: "2026-10-09",
       compatibilityFlags: ["nodejs_compat"],
       bindings: {
-        SITE_URL: "https://yonayonay.github.io",
-        GITHUB_REPOSITORY: "yonayonay/yonayonay.github.io",
-        GITHUB_BRANCH: "main",
-        OWNER_ID: "170924802",
+        SITE_URL: vars.SITE_URL,
+        GITHUB_REPOSITORY: vars.GITHUB_REPOSITORY,
+        GITHUB_BRANCH: vars.GITHUB_BRANCH,
+        OWNER_ID: vars.OWNER_ID,
         GITHUB_CLIENT_ID: "test-client",
         GITHUB_CLIENT_SECRET: "test-secret",
         SESSION_SECRET: "test-only-session-key-at-least-32-characters",
@@ -93,7 +96,7 @@ before(async () => {
           return json({ workflow_runs: [{ id: 91, head_sha: url.searchParams.get("head_sha"), status: "completed", conclusion: "failure" }] });
         if (url.pathname.endsWith("/actions/runs/91/jobs")) return json({ jobs: [{ name: "verify", conclusion: "failure" }] });
         if (url.pathname.endsWith("/actions/runs/91/rerun-failed-jobs")) return json({}, 201);
-        if (url.pathname === "/user") return json({ id: ownerId, login: "yonayonay" });
+        if (url.pathname === "/user") return json({ id: ownerId, login: "9lunana" });
         if (url.pathname.endsWith("/git/ref/heads/main")) return json({ object: { sha: "b".repeat(40) } });
         if (url.pathname.endsWith(`/git/commits/${"b".repeat(40)}`)) return json({ tree: { sha: "c".repeat(40) } });
         if (url.pathname.endsWith(`/git/trees/${"c".repeat(40)}`))
@@ -499,19 +502,26 @@ test("invalid posts do not write to GitHub, and concurrent branch updates leave 
 test("the blog can use bearer sessions without cross-site cookies, while other origins are blocked", async () => {
   const token = auth.cookie.split("=")[1];
   const response = await mf.dispatchFetch(`${origin}/api/session`, {
-    headers: { Origin: "https://yonayonay.github.io", Authorization: `Bearer ${token}` },
+    headers: { Origin: site.siteUrl, Authorization: `Bearer ${token}` },
   });
   assert.equal(response.status, 200);
-  assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://yonayonay.github.io");
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), site.siteUrl);
+  const session = await response.json();
+  assert.equal(session.siteUrl, site.siteUrl);
+  assert.equal(session.repository, "9lunana/9lunana.github.io");
+  // Catch a GitHub rename even when both checked-in URLs still agree. Forks have a different owner.
+  if (process.env.GITHUB_REPOSITORY_OWNER_ID === String(ownerId)) assert.equal(session.repository, process.env.GITHUB_REPOSITORY);
   const preflight = await mf.dispatchFetch(`${origin}/api/drafts`, {
     method: "OPTIONS",
-    headers: { Origin: "https://yonayonay.github.io", "Access-Control-Request-Headers": "authorization,content-type,x-csrf-token" },
+    headers: { Origin: site.siteUrl, "Access-Control-Request-Headers": "authorization,content-type,x-csrf-token" },
   });
   assert.equal(preflight.status, 204);
   assert.match(preflight.headers.get("Access-Control-Allow-Headers"), /Authorization/);
-  const blocked = await mf.dispatchFetch(`${origin}/api/drafts`, { method: "OPTIONS", headers: { Origin: "https://evil.example" } });
-  assert.equal(blocked.status, 403);
-  assert.equal(blocked.headers.get("Access-Control-Allow-Origin"), null);
+  for (const other of ["https://other-user.github.io", "https://evil.example"]) {
+    const blocked = await mf.dispatchFetch(`${origin}/api/drafts`, { method: "OPTIONS", headers: { Origin: other } });
+    assert.equal(blocked.status, 403);
+    assert.equal(blocked.headers.get("Access-Control-Allow-Origin"), null);
+  }
 });
 test("site login returns to the fixed admin address with its client nonce", async () => {
   const nonce = crypto.randomUUID();
@@ -526,7 +536,7 @@ test("site login returns to the fixed admin address with its client nonce", asyn
   const target = new URL(callback.headers.get("Location"));
   const cookie = callback.headers.getSetCookie().find((value) => value.startsWith("writer_session="));
   assert.match(cookie, /HttpOnly; SameSite=Lax; Max-Age=2592000; Secure/);
-  assert.equal(target.origin, "https://yonayonay.github.io");
+  assert.equal(target.origin, site.siteUrl);
   assert.equal(target.pathname, "/admin/");
   const fragment = new URLSearchParams(target.hash.slice(1));
   assert.equal(fragment.get("state"), nonce);
@@ -539,7 +549,7 @@ test("site login returns to the fixed admin address with its client nonce", asyn
   const headers = { Cookie: cookie.split(";")[0] };
   assert.equal((await mf.dispatchFetch(resume, { redirect: "manual", headers })).headers.get("Location"), target.href);
   await db.prepare("UPDATE sessions SET expires = 0 WHERE id = ?").bind(id).run();
-  assert.equal((await mf.dispatchFetch(resume, { redirect: "manual", headers })).headers.get("Location"), "https://yonayonay.github.io/admin/");
+  assert.equal((await mf.dispatchFetch(resume, { redirect: "manual", headers })).headers.get("Location"), `${site.siteUrl}/admin/`);
 });
 test("category edits retain the original file and record old category routes", async () => {
   const opened = await (await request("/api/posts/open", { method: "POST", data: { path: sourcePath } })).json();

@@ -4,17 +4,17 @@ A place to write, learn, and share.
 
 Notes on development, life in Canada, money, and the things I learn along the way. Alongside everyday thoughts, I keep a bookshelf of reading notes and a collection of personal projects.
 
-[한국어](https://yonayonay.github.io/ko/) · [English](https://yonayonay.github.io/)
+[한국어](https://9lunana.github.io/ko/) · [English](https://9lunana.github.io/)
 
 ## Explore
 
-- [Blog](https://yonayonay.github.io/ko/blog/) — learning notes, everyday experiences, and reflections.
-- [Bookshelf](https://yonayonay.github.io/ko/books/) — books I've read and the thoughts they left behind.
-- [Projects](https://yonayonay.github.io/ko/projects/) — things I've made and lessons from making them.
-- [Resources](https://yonayonay.github.io/ko/resources/) — the Weekly Digest, favorite sites, Vancouver weather, and exchange rates.
-- [About](https://yonayonay.github.io/ko/about/) — a little about me.
+- [Blog](https://9lunana.github.io/ko/blog/) — learning notes, everyday experiences, and reflections.
+- [Bookshelf](https://9lunana.github.io/ko/books/) — books I've read and the thoughts they left behind.
+- [Projects](https://9lunana.github.io/ko/projects/) — things I've made and lessons from making them.
+- [Resources](https://9lunana.github.io/ko/resources/) — the Weekly Digest, favorite sites, Vancouver weather, and exchange rates.
+- [About](https://9lunana.github.io/ko/about/) — a little about me.
 
-Follow new posts via RSS: [한국어](https://yonayonay.github.io/ko/rss.xml) · [English](https://yonayonay.github.io/rss.xml).
+Follow new posts via RSS: [한국어](https://9lunana.github.io/ko/rss.xml) · [English](https://9lunana.github.io/rss.xml).
 
 ## Weekly Digest
 
@@ -34,7 +34,7 @@ Every Monday, the digest brings together articles published the previous Monday 
 
 </details>
 
-[Read the latest edition](https://yonayonay.github.io/resources/) · [Subscribe to the digest RSS](https://yonayonay.github.io/resources/digest/rss.xml) · [Official feed URLs](_data/digest/sources.json)
+[Read the latest edition](https://9lunana.github.io/resources/) · [Subscribe to the digest RSS](https://9lunana.github.io/resources/digest/rss.xml) · [Official feed URLs](_data/digest/sources.json)
 
 ## Content license
 

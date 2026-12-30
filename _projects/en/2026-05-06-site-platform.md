@@ -10,7 +10,7 @@ category: website
 status: In use
 period: 2026
 role: Personal project · Design, development, and maintenance
-redirect: https://github.com/yonayonay/yonayonay.github.io
+redirect: https://github.com/9lunana/9lunana.github.io
 stack:
   - Astro
   - TypeScript

@@ -1,12 +1,13 @@
 import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import { writerChunks } from "../shared/build-chunks.mjs";
+import site from "../shared/site.json" with { type: "json" };
 import { bodyHeadings } from "./markdown-headings.mjs";
 import { markdownStrongFallback } from "./markdown-strong-fallback.mjs";
 import { markdownYoutube } from "./markdown-youtube.mjs";
 
 export default defineConfig({
-  site: "https://yonayonay.github.io",
+  site: site.siteUrl,
   i18n: { defaultLocale: "en", locales: ["en", "ko"], routing: { prefixDefaultLocale: false } },
   markdown: {
     processor: unified({ remarkPlugins: [markdownStrongFallback, markdownYoutube], rehypePlugins: [bodyHeadings] }),

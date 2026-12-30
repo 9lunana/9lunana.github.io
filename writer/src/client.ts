@@ -19,6 +19,7 @@ import { siteManager } from "./site-manager";
 import { richEditor } from "./rich-editor";
 import { IMAGE_LIMIT } from "./media-limits";
 import { slugify } from "../../shared/slug";
+import { siteUrl } from "../../shared/site.json";
 import { configureCollection, contentLabels, element } from "./workspace-ui";
 import { deploymentTracker } from "./deployment";
 import { blogTranslationKey, noticeGroups, noticeLimitReached, publicPath, publicationIssues } from "./publication";
@@ -230,7 +231,7 @@ async function selectCollection(kind: ContentCollection): Promise<boolean> {
   }
 }
 async function imageSrc(source: string): Promise<string> {
-  if (source.startsWith("/assets/")) return `https://yonayonay.github.io${source}`;
+  if (source.startsWith("/assets/")) return `${siteUrl}${source}`;
   if (!source.startsWith("/api/media/")) return source;
   if (!mediaUrls.has(source))
     mediaUrls.set(
@@ -1291,7 +1292,7 @@ element("publish").addEventListener("click", () => {
   if (peer && peer.pinned !== pinned.checked)
     summary.push(`${peer.language === "ko" ? "한국어" : "영어"} 번역본${pinned.checked ? "도 공지로 고정합니다." : "의 공지 고정도 해제합니다."}`);
   element("publish-summary").textContent = summary.join("\n");
-  element("publish-url").textContent = doc.slug || selectedCollection === "about" ? new URL(publicPath(doc), "https://yonayonay.github.io").href : "";
+  element("publish-url").textContent = doc.slug || selectedCollection === "about" ? new URL(publicPath(doc), siteUrl).href : "";
   const issues = publicationIssues(doc, posts);
   const list = element("publish-issues");
   list.replaceChildren();
