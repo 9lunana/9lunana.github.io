@@ -337,6 +337,7 @@ async function route(request: Request, env: Env): Promise<Response> {
     const posts = (await readDocuments(env, user.token, repo, files)).map((doc) => ({
       ...publicationInfo(doc),
       category: doc.category,
+      date: doc.date || (typeof doc.metadata.date === "string" ? doc.metadata.date : ""),
       publicPath: publicPath(doc),
       sha: doc.sourceSha,
       title: doc.title,

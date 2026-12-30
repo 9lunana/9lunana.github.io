@@ -106,15 +106,23 @@ test("admin navigation and mobile save actions fit at small and desktop widths",
   await expect(page.locator("#save-status")).toHaveText("모든 변경사항 저장됨");
 });
 
-test("admin filters published posts, withdrawn posts and trash by their current category", async ({ page }) => {
+test("admin keeps published posts newest first across filters and separates withdrawn posts and trash", async ({ page }) => {
   const base = { language: "ko", published: true, updated: "2026-12-07", version: 1 };
   await page.route("**/api/posts?collection=blog", (route) =>
     route.fulfill({
       json: {
         posts: [
-          { ...base, title: "개발 기록", category: "study-log/dev", path: "_posts/ko/money-talk/stock/old.md" },
-          { ...base, title: "영어 기록", category: "study-log/english", path: "_posts/ko/study-log/english/lesson.md", language: "en" },
-          { ...base, title: "주식 기록", category: "money-talk/stock", path: "_posts/ko/money-talk/stock/sale.md" },
+          { ...base, title: "개발 기록", category: "study-log/dev", path: "_posts/ko/money-talk/stock/old.md", date: "2025-12-31", pinned: true },
+          { ...base, title: "주식 기록", category: "money-talk/stock", path: "_posts/ko/money-talk/stock/sale.md", date: "2026-02-01" },
+          {
+            ...base,
+            title: "영어 기록",
+            category: "study-log/english",
+            path: "_posts/en/study-log/english/lesson.md",
+            language: "en",
+            date: "2026-11-02",
+          },
+          { ...base, title: "날짜 없는 글", category: "money-talk/stock", path: "_posts/ko/money-talk/stock/legacy.md" },
           { ...base, title: "개발 메모", category: "study-log/dev", path: "_posts/ko/study-log/dev/memo.md", published: false },
         ],
       },
@@ -134,8 +142,10 @@ test("admin filters published posts, withdrawn posts and trash by their current 
   await page.locator("#post-tab").click();
   const filter = page.getByRole("combobox", { name: "목록 카테고리" });
   const titles = page.locator("#post-list strong");
+  await expect(titles).toHaveText(["영어 기록", "주식 기록", "개발 기록", "날짜 없는 글"]);
+  await expect(page.locator("#post-list small").first()).toContainText("2026-11-02");
   await filter.selectOption({ label: "공부 기록 전체" });
-  await expect(titles).toHaveText(["개발 기록", "영어 기록"]);
+  await expect(titles).toHaveText(["영어 기록", "개발 기록"]);
   await page.locator("#language-filter").selectOption("ko");
   await expect(titles).toHaveText(["개발 기록"]);
   await page.locator("#search").fill("주식");

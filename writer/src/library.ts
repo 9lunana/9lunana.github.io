@@ -21,6 +21,7 @@ export interface DraftSummary {
 
 export interface PostSummary {
   category: string;
+  date?: string;
   path: string;
   sha: string;
   title: string;
@@ -55,13 +56,14 @@ export function libraryEntries(tab: LibraryTab, drafts: DraftSummary[], posts: P
   if (tab === "post")
     return (posts ?? [])
       .filter((post) => post.published)
+      .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
       .map((post) => ({
         title: post.title,
         category: post.category,
         path: post.path,
         language: post.language,
         draft: byPath.get(post.path),
-        detail: post.category?.replaceAll("/", " / ") ?? "",
+        detail: [post.date, post.category?.replaceAll("/", " / ")].filter(Boolean).join(" · "),
         change: changeLabel(post, byPath.get(post.path)),
       }));
 

@@ -744,6 +744,16 @@ test("styled HTML and table images publish with referenced media while missing H
     assert.ok(!calls.some((call) => call.path.endsWith("/git/blobs") && call.method === "POST"));
   }
 });
+test("the admin list uses publication dates from the repository, with a filename fallback for older posts", async () => {
+  const legacy = "_posts/study-log/dev/2025-12-20-legacy.md";
+  noticeSources.set(sourcePath, existing.replace("date: 2026-01-01", "date: 2026-02-03\nlast_updated: 2026-06-15"));
+  noticeSources.set(legacy, existing.replace("date: 2026-01-01\n", ""));
+  const { posts } = await (await request("/api/posts?collection=blog")).json();
+  assert.equal(posts.find((post) => post.path === sourcePath).date, "2026-02-03");
+  assert.equal(posts.find((post) => post.path === legacy).date, "2025-12-20");
+  const books = await (await request("/api/posts?collection=books")).json();
+  assert.equal(books.posts[0].date, "2026-01-07");
+});
 test("books and projects have separate authenticated libraries and private drafts", async () => {
   const book = await create(document({ collection: "books", title: "Private book", category: "books-only/private" }));
   const project = await create(document({ collection: "projects", title: "Private project" }));

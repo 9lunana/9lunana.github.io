@@ -101,7 +101,7 @@ Unsaved document text is kept in session storage in the current tab until a succ
 
 The editor tracks the latest deployment in this tab by commit. It checks GitHub Actions and the live Pages revision, and only offers a retry for failed jobs. The server checks the current branch head again before retrying.
 
-Publishing moves the entry to **발행됨**. Saved edits to a published document appear there with **미발행 변경 있음** until the changes are published or reverted.
+Publishing moves the entry to **발행됨**. This list shows the newest publication dates first, with undated entries last. Pinning or saving edits does not change the order. Saved edits to a published document appear there with **미발행 변경 있음** until the changes are published or reverted.
 
 Use **초안 휴지통으로** or **수정본 휴지통으로** to move a private working copy to **휴지통**. Its **복원** button restores the document and private attachments. A restored revision appears alongside its published original in **발행됨**.
 Trash requires migration `0002_draft_trash.sql` before deploying the updated Worker. Deletion/restoration require the current revision and CSRF, and are blocked during publication.
