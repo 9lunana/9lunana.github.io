@@ -525,19 +525,20 @@ test("the blog can use bearer sessions without cross-site cookies, while other o
     assert.equal(blocked.headers.get("Access-Control-Allow-Origin"), null);
   }
 });
-test("site login returns to the fixed admin address with its client nonce", async () => {
+test("site login returns to the fixed admin address with its client nonce and a seven-day session", async () => {
   const nonce = crypto.randomUUID();
   const start = await mf.dispatchFetch(`${origin}/auth/login?editor=site&client_state=${nonce}&redirect=https://evil.example`, {
     redirect: "manual",
   });
   const authorization = new URL(start.headers.get("Location"));
+  const beforeCallback = Date.now();
   const callback = await mf.dispatchFetch(`${origin}/auth/callback?code=test-code&state=${authorization.searchParams.get("state")}`, {
     redirect: "manual",
     headers: { Cookie: start.headers.get("Set-Cookie").split(";")[0] },
   });
   const target = new URL(callback.headers.get("Location"));
   const cookie = callback.headers.getSetCookie().find((value) => value.startsWith("writer_session="));
-  assert.match(cookie, /HttpOnly; SameSite=Lax; Max-Age=2592000; Secure/);
+  assert.match(cookie, /HttpOnly; SameSite=Lax; Max-Age=604800; Secure/);
   assert.equal(target.origin, site.siteUrl);
   assert.equal(target.pathname, "/admin/");
   const fragment = new URLSearchParams(target.hash.slice(1));
@@ -546,7 +547,8 @@ test("site login returns to the fixed admin address with its client nonce", asyn
   const db = await mf.getD1Database("DB");
   const id = createHash("sha256").update(fragment.get("session")).digest("base64url");
   const { expires } = await db.prepare("SELECT expires FROM sessions WHERE id = ?").bind(id).first();
-  assert.ok(expires - Date.now() > 29 * 24 * 60 * 60 * 1000);
+  const sevenDays = 7 * 24 * 60 * 60 * 1000;
+  assert.ok(expires >= beforeCallback + sevenDays && expires <= Date.now() + sevenDays);
   const resume = `${origin}/auth/login?editor=site&client_state=${nonce}&resume=1`;
   const headers = { Cookie: cookie.split(";")[0] };
   assert.equal((await mf.dispatchFetch(resume, { redirect: "manual", headers })).headers.get("Location"), target.href);

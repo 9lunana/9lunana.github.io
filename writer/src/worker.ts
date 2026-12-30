@@ -44,7 +44,7 @@ import { getSiteSettings, saveSiteSettings } from "./settings-github";
 import { IMAGE_LIMIT } from "./media-limits";
 import { MEDIA_CHUNK_SIZE, readMedia } from "./media-storage";
 
-const SESSION_SECONDS = 60 * 60 * 24 * 30;
+const SESSION_SECONDS = 60 * 60 * 24 * 7;
 const COOKIE = "writer_session";
 interface Session {
   id: string;

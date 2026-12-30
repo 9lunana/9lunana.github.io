@@ -80,7 +80,7 @@ Cancel pending publications before a rename and schedule them again afterward be
 - For the blog's editor, OAuth returns to a fixed `/admin/` URL with an opaque session ID in the fragment and a client nonce. The browser validates
   the nonce, removes the fragment, and stores the opaque session in sessionStorage. API requests send it as a bearer token and omit cross-site
   cookies. A first-party navigation to the Worker restores the tab session using its HttpOnly cookie. Browser local storage holds only a flag that
-  prompts this navigation. New sessions last up to 30 days, bounded by the GitHub token lifetime. A strict Content Security Policy is used on the
+  prompts this navigation. New sessions last up to 7 days, bounded by the GitHub token lifetime. A strict Content Security Policy is used on the
   editor, with no analytics or ads.
 - Draft versions use optimistic concurrency. A stale edit is rejected instead of overwriting another device's work. If there is a conflict, download the local text before reopening the latest draft.
 - Markdown previews are sanitized. Raw HTML scripts and event handlers cannot execute. The preview shares the site's CSS, but it is not a full Astro build: legacy template syntax and custom Markdown processing may render differently.
