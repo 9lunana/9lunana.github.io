@@ -1103,6 +1103,11 @@ dialog::backdrop {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
   gap: 0.6rem;
 }
+#other-attachments h4 {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
 .media-item {
   display: flex;
   align-items: center;

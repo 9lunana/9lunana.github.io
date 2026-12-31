@@ -889,7 +889,7 @@ test("joint immediate publication, withdrawal and republishing keep the two lang
   }
 });
 
-test("a blog thumbnail can use a video link or a cover-only attachment, then return to automatic selection", async ({ page, request }) => {
+test("only body photos and videos are selectable and removing the selected media restores automatic selection", async ({ page, request }) => {
   await page.route("https://i.ytimg.com/vi/*/mqdefault.jpg", (route) => {
     const id = new URL(route.request().url()).pathname.split("/")[2];
     return route.fulfill({ path: `astro/dist/assets/img/share/youtube-${id}.jpg` });
@@ -925,9 +925,26 @@ test("a blog thumbnail can use a video link or a cover-only attachment, then ret
   await page.locator("#image-file").setInputFiles("tests/browser/fixtures/small.png");
   await expect(body).toHaveValue(/\/api\/media\//);
   await expect(video).toBeChecked();
-  await body.fill(text);
   const remove = picker.getByRole("button", { name: "삭제" });
+  const withPhoto = await body.inputValue();
+  await photo.check();
+  await expect(remove).toBeDisabled();
+  await body.fill(text);
+  await page.locator("#save").click();
+  await expect(page.locator("#save-status")).toHaveText("모든 변경사항 저장됨");
+  await expect(auto).toBeChecked();
+  await expect(photo).toHaveCount(0);
+  await expect(page.locator("#other-attachments")).toBeVisible();
+  await expect(page.locator("#other-attachments input")).toHaveCount(0);
   await expect(remove).toBeEnabled();
+  await picker.screenshot({ path: "reports/thumbnail-body-only.png" });
+  await accessible(page);
+  await body.fill("사진과 영상이 없는 본문");
+  await expect(page.locator("#thumbnail-settings")).toBeHidden();
+  await expect(page.locator("#media-list input")).toHaveCount(0);
+  await expect(remove).toBeEnabled();
+  await body.fill(withPhoto);
+  await expect(page.locator("#other-attachments")).toBeHidden();
   await photo.check();
   await expect(remove).toBeDisabled();
   for (const width of [320, 1280]) {
@@ -947,7 +964,7 @@ test("a blog thumbnail can use a video link or a cover-only attachment, then ret
   await expect(photo).toBeChecked();
   await expect(remove).toBeDisabled();
   await video.check();
-  await expect(remove).toBeEnabled();
+  await expect(remove).toBeDisabled();
   await save();
   await page.locator("#media-refresh").click();
   await expect(video).toBeChecked();
@@ -962,6 +979,7 @@ test("a blog thumbnail can use a video link or a cover-only attachment, then ret
   expect(linked).toContain("thumbnail: https://youtu.be/5DDwuNQ1fsE");
   expect(linked).toContain("[두 번째](https://www.youtube.com/watch?v=5DDwuNQ1fsE)");
   await expect(video).toBeChecked();
+  await expect(remove).toBeDisabled();
   await photo.check();
   const covered = await publish();
   expect(covered).toMatch(/^thumbnail: \/assets\/img\/posts\/.+\.png$/m);
@@ -973,4 +991,12 @@ test("a blog thumbnail can use a video link or a cover-only attachment, then ret
   expect(await publish()).not.toContain("thumbnail:");
   await expect(auto).toBeChecked();
   await expect(page.locator("#thumbnail-summary")).toContainText("YouTube 1");
+  await video.check();
+  await page.locator("#source-tab").click();
+  await body.fill("https://youtu.be/U0TXIXTzJEY");
+  await expect(auto).toBeChecked();
+  await expect(video).toHaveCount(0);
+  await expect(photo).toHaveCount(0);
+  await expect(remove).toBeEnabled();
+  expect(await publish()).not.toContain("thumbnail:");
 });

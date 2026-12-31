@@ -711,7 +711,7 @@ test("unpublish confirmation resets on cancel, keeps the working copy and expose
   assert.equal(working.trashedAt, undefined);
 });
 
-test("blog thumbnails preserve legacy covers until changed, survive an in-flight save and reset between drafts", async () => {
+test("blog thumbnails exclude non-body covers and gallery entries, survive an in-flight save and reset between drafts", async () => {
   const ui = await setup();
   await ui.click("new-post");
   ui.edit("title", "Images");
@@ -723,11 +723,14 @@ test("blog thumbnails preserve legacy covers until changed, survive an in-flight
   document.querySelector("#post-list .post-item").click();
   await settle();
   const choice = (src) => document.querySelector('#media-list input[value="' + src + '"]');
-  assert.ok(choice("/assets/img/posts/legacy.jpg").checked);
-  assert.equal(document.querySelectorAll("#media-list input").length, 4);
+  assert.equal(choice("/assets/img/posts/legacy.jpg"), null);
+  assert.equal(choice("/assets/img/posts/gallery.jpg"), null);
+  assert.equal(document.querySelectorAll("#media-list input").length, 2);
+  assert.ok(document.getElementById("thumbnail-auto").checked);
   ui.edit("description", "Updated");
   await ui.click("save");
-  assert.equal(draft.document.metadata.cover, "legacy.jpg");
+  assert.equal(draft.document.metadata.cover, undefined);
+  assert.deepEqual(draft.document.metadata.gallery, ["gallery.jpg", "/assets/img/photo.png"]);
   assert.equal(draft.document.metadata.thumbnail, undefined);
 
   choice("/assets/img/photo.png").click();
@@ -744,9 +747,34 @@ test("blog thumbnails preserve legacy covers until changed, survive an in-flight
   await ui.click("save");
   await ui.click("preview-tab");
   assert.equal(draft.document.metadata.thumbnail, undefined);
-  assert.equal(document.getElementById("preview-cover").dataset.source, "/assets/img/posts/gallery.jpg");
+  assert.equal(document.getElementById("preview-cover").dataset.source, "/assets/img/photo.png");
   await ui.click("new-post");
   assert.equal(document.getElementById("media-manager").hidden, true);
+});
+
+test("a legacy attachment outside the post stays manageable without becoming a thumbnail option", async () => {
+  const ui = await setup();
+  await ui.click("new-post");
+  ui.edit("title", "Legacy attachment");
+  await ui.click("save");
+  const draft = ui.drafts.get("draft-1");
+  const id = "12345678-1234-1234-1234-123456789012";
+  const url = "/api/media/" + id;
+  ui.media.set(id, { id, url, draftId: draft.id, mime: "image/png", size: 1024 });
+  draft.document.metadata.thumbnail = url;
+  draft.document.body = "Only text";
+  document.querySelector("#post-list .post-item").click();
+  await settle();
+  assert.ok(document.getElementById("thumbnail-settings").hidden);
+  assert.equal(document.querySelector("#other-attachments input"), null);
+  assert.equal(draft.document.metadata.thumbnail, url);
+  document.querySelector("#other-attachments button").click();
+  document.getElementById("media-delete-dialog").close("delete");
+  await settle();
+  assert.equal(draft.document.metadata.thumbnail, undefined);
+  assert.equal(draft.document.body, "Only text");
+  assert.equal(ui.media.size, 0);
+  assert.ok(document.getElementById("media-manager").hidden);
 });
 
 test("attachment management protects used covers and deletes unused images only after confirmation with the saved revision", async () => {

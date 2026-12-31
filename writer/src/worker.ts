@@ -594,6 +594,13 @@ async function route(request: Request, env: Env): Promise<Response> {
 async function publicationInput(env: Env, row: ScheduleRow, unpublish = false) {
   const { id } = row;
   const doc = validateDocument(JSON.parse(row.document), !unpublish);
+  // Older drafts can reference an unused private upload as a standalone blog cover.
+  if (!unpublish && documentCollection(doc) === "blog") {
+    for (const key of ["thumbnail", "cover"]) {
+      const source = doc.metadata[key];
+      if (typeof source === "string" && source.startsWith("/api/media/") && !doc.body.includes(source)) delete doc.metadata[key];
+    }
+  }
   const files = unpublish
     ? []
     : (await env.DB.prepare("SELECT id, filename, mime, size FROM media WHERE draft_id = ?").bind(id).all<MediaFile>()).results;

@@ -401,7 +401,10 @@ test("publication commits the post and referenced images together, leaving unuse
   const saved = await (
     await request(`/api/drafts/${value.id}`, {
       method: "PUT",
-      data: { version: value.version, document: { ...value.document, body: `![image](${used.url})` } },
+      data: {
+        version: value.version,
+        document: { ...value.document, body: `![image](${used.url})`, metadata: { ...value.document.metadata, thumbnail: unused.url } },
+      },
     })
   ).json();
   calls = [];
@@ -415,6 +418,7 @@ test("publication commits the post and referenced images together, leaving unuse
   assert.equal(branch.data.force, false);
   const content = calls.find((call) => call.path.endsWith("/git/blobs") && call.data.encoding === "utf-8").data.content;
   assert.ok(!content.includes("/api/media/"));
+  assert.doesNotMatch(content, /^thumbnail:/m);
   assert.match(content, /\/assets\/img\/posts\//);
 });
 test("5 MiB covers round-trip and publish unchanged in D1-safe chunks", async () => {

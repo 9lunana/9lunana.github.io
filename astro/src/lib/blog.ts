@@ -1,5 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 import { createHash } from "node:crypto";
+import { parseFragment, type DefaultTreeAdapterMap } from "parse5";
 import { categoryName } from "../../../shared/category";
 import { slugify } from "../../../shared/slug";
 import { youtubeVideo } from "../../../shared/youtube.mjs";
@@ -425,22 +426,36 @@ function normalizeGallery(items?: string | string[]): string[] {
     .filter((item): item is string => Boolean(item));
 }
 
-function extractPostImageUrls(markdown?: string): string[] {
-  if (!markdown) {
-    return [];
-  }
-
-  const imageUrls = new Set<string>();
-  const imagePattern = /!\[[^\]]*]\((\S+)(?:\s+["'][^"']*["'])?\)|<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/g;
-  for (const match of markdown.matchAll(imagePattern)) {
-    const imagePath = normalizeAssetPath(match[2] ?? match[1].replace(/^<|>$/g, ""), "assets/img/posts");
-    if (imagePath) {
-      imageUrls.add(imagePath);
+// Use rendered elements, so examples, deleted media and unrelated front matter cannot become covers.
+function bodyMedia(html: string) {
+  const images = new Set<string>();
+  const videos = new Set<string>();
+  let hasVideo = false;
+  let leadingVideo: string | undefined;
+  function visit(parent: DefaultTreeAdapterMap["parentNode"]) {
+    for (const node of parent.childNodes) {
+      if (!("tagName" in node) || node.tagName === "pre" || node.tagName === "code") continue;
+      const attr = (key: string) => node.attrs.find((item) => item.name === key)?.value;
+      if (node.tagName === "img") {
+        const src = normalizeAssetPath(attr("src"), "assets/img/posts");
+        if (src) images.add(src);
+      } else if (node.tagName === "a") {
+        const video = youtubeVideo(attr("href") ?? "");
+        if (video) {
+          videos.add(video.id);
+          if (attr("class") === "youtube-preview") {
+            hasVideo = true;
+            if (!images.size) leadingVideo ??= video.id;
+          }
+        }
+      } else if (node.tagName === "video") hasVideo = true;
+      visit(node);
     }
   }
-
-  return [...imageUrls];
+  if (/<(?:a|img|video)\b/i.test(html)) visit(parseFragment(html));
+  return { images, videos, hasVideo, leadingVideo };
 }
+const mediaCache = new WeakMap<object, ReturnType<typeof bodyMedia>>();
 
 export function listBlogCategoryTree(
   posts: CollectionEntry<"blog">[],
@@ -590,19 +605,18 @@ export function shareImagePath(key: string) {
 }
 
 export function getPostImages(post: CollectionEntry<"blog">) {
+  const rendered = post.rendered ?? post;
+  const media = mediaCache.get(rendered) ?? bodyMedia(post.rendered?.html ?? "");
+  mediaCache.set(rendered, media);
+  const { images, videos, hasVideo, leadingVideo } = media;
   const selected = post.data.thumbnail || post.data.cover;
-  const selectedVideo = youtubeVideo(selected ?? "");
-  const cover = selectedVideo ? undefined : normalizeAssetPath(selected, "assets/img/posts");
-  const gallery = normalizeGallery(post.data.gallery);
-  const bodyImages = extractPostImageUrls(post.body);
-  const html = post.rendered?.html ?? "";
-  // Only embeds qualify automatically. An author can explicitly select a linked video without adding a player.
-  const video = /<a class="youtube-preview" href="https:\/\/youtu\.be\/([\w-]{11})[?"]/.exec(html);
-  const hasVideo = Boolean(video) || /<video\b/i.test(html);
-  const firstImage = html.search(/<img\b/i);
-  const leadingVideo = video && (firstImage < 0 || video.index < firstImage) ? video[1] : undefined;
-  const youtubeId = selectedVideo?.id ?? (cover || gallery.length ? undefined : leadingVideo);
-  const previewImages = [...new Set([...(cover ? [cover] : []), ...gallery, ...bodyImages])];
+  const video = youtubeVideo(selected ?? "");
+  const photo = normalizeAssetPath(selected, "assets/img/posts");
+  const cover = photo && images.has(photo) ? photo : undefined;
+  const gallery = normalizeGallery(post.data.gallery).filter((src) => images.has(src));
+  const selectedVideo = video && videos.has(video.id) ? video.id : undefined;
+  const youtubeId = selectedVideo ?? (cover || gallery.length ? undefined : leadingVideo);
+  const previewImages = [...new Set([...(cover ? [cover] : []), ...gallery, ...images])];
   let shareKey: string | undefined;
   if (youtubeId) {
     shareKey = `youtube-${youtubeId}`;

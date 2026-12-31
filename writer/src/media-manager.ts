@@ -38,6 +38,8 @@ export function mediaManager(options: {
 }) {
   const panel = document.getElementById("media-manager")!;
   const list = document.getElementById("media-list")!;
+  const other = document.getElementById("other-attachments")!;
+  const otherList = document.getElementById("other-media-list")!;
   const count = document.getElementById("media-count")!;
   const settings = document.getElementById("thumbnail-settings")!;
   const automatic = document.getElementById("thumbnail-auto") as HTMLInputElement;
@@ -51,11 +53,12 @@ export function mediaManager(options: {
   let selected = "";
   let edited = false;
   let fallback = "";
+  let sources = new Set<string>();
   let lastBody: string | undefined;
   let timer: ReturnType<typeof setTimeout>;
 
   function writeMetadata(metadata: Record<string, unknown>) {
-    // Preserve existing cover fields verbatim until the author changes this control.
+    // Leave valid legacy fields untouched unless the selection changes.
     if (!blog || !edited) return;
     delete metadata.cover;
     if (selected) metadata.thumbnail = selected;
@@ -71,14 +74,17 @@ export function mediaManager(options: {
     automatic.checked = !selected;
     const active = selected || fallback;
     let name = "";
-    for (const row of list.querySelectorAll<HTMLElement>(".media-item")) {
-      const radio = row.querySelector("input")!;
-      radio.checked = radio.value === selected;
-      if (radio.value === active) name = row.querySelector("strong")!.textContent ?? "";
+    for (const row of panel.querySelectorAll<HTMLElement>(".media-item")) {
+      const radio = row.querySelector("input");
+      if (radio) {
+        radio.checked = radio.value === selected;
+        if (radio.value === active) name = row.querySelector("strong")!.textContent ?? "";
+      }
       const remove = row.querySelector("button");
       if (!remove) continue;
       const url = remove.dataset.url!;
-      const used = radio.checked || Boolean(lastBody?.includes(url)) || references.includes(url);
+      // A published photo can still have a matching private upload under a different URL.
+      const used = Boolean(radio) || Boolean(lastBody?.includes(url)) || references.includes(url);
       remove.dataset.used = String(used);
       remove.disabled = used || options.isLocked();
       row.querySelector(".media-usage")!.textContent = used ? "사용 중" : "미사용";
@@ -89,6 +95,8 @@ export function mediaManager(options: {
   panel.addEventListener("change", (event) => {
     const input = event.target;
     if (!blog || !(input instanceof HTMLInputElement) || input.name !== automatic.name || options.isLocked()) return;
+    syncBody();
+    if (input.value && !sources.has(input.value)) return;
     selected = input.value;
     edited = true;
     updateSelection();
@@ -98,36 +106,42 @@ export function mediaManager(options: {
   function render(body = blog ? options.body() : "") {
     const draft = options.current();
     if (!draft) return;
-    const choices = new Map<string, Attachment | undefined>();
+    const media = blog ? postMedia(body) : { sources: new Set<string>(), first: undefined };
+    sources = media.sources;
+    const rows = new Map<string, Attachment | undefined>();
     if (blog) {
       lastBody = body;
-      const { sources, first } = postMedia(body);
-      const gallery = metadataList(draft.document.metadata.gallery).map(sourceOf).filter(Boolean);
-      fallback = gallery[0] || first || "";
-      for (const source of [...gallery, ...sources, selected]) {
-        if (source) choices.set(source, undefined);
+      const gallery = metadataList(draft.document.metadata.gallery).map(sourceOf);
+      fallback = gallery.find((source) => sources.has(source)) || media.first || "";
+      if (selected && !sources.has(selected)) {
+        selected = "";
+        edited = true;
       }
+      for (const source of sources) rows.set(source, undefined);
     }
     for (const file of files) {
       // After publication the body references the public copy of this same attachment.
       const publicPath = `/assets/img/posts/${draft.id}/${file.id}.`;
-      const published = [...choices.keys()].find((path) => path.startsWith(publicPath));
-      choices.set(published ?? file.url, file);
+      const published = [...sources].find((path) => path.startsWith(publicPath));
+      rows.set(published ?? file.url, file);
     }
-    panel.hidden = choices.size === 0;
-    settings.hidden = !blog;
+    panel.hidden = rows.size === 0;
+    settings.hidden = !sources.size;
+    other.hidden = !blog || rows.size === sources.size;
     refresh.hidden = files.length === 0;
     list.replaceChildren();
+    otherList.replaceChildren();
     let photos = 0;
     let videos = 0;
-    for (const [source, file] of choices) {
+    for (const [source, file] of rows) {
+      const selectable = sources.has(source);
       const row = document.createElement("div");
       row.className = "media-item";
-      const choice = document.createElement(blog ? "label" : "div");
+      const choice = document.createElement(selectable ? "label" : "div");
       choice.className = "media-choice";
       const description = document.createElement("span");
       const video = youtubeVideo(source);
-      if (blog) {
+      if (selectable) {
         const radio = document.createElement("input");
         radio.type = "radio";
         radio.name = automatic.name;
@@ -140,7 +154,7 @@ export function mediaManager(options: {
         description.append(name);
       }
       const image = document.createElement("img");
-      image.alt = blog ? "" : "첨부 이미지 미리보기";
+      image.alt = selectable ? "" : "첨부 이미지 미리보기";
       image.loading = "lazy";
       image.referrerPolicy = "no-referrer";
       const failed = () => {
@@ -157,7 +171,7 @@ export function mediaManager(options: {
       description.append(detail);
       choice.append(image, description);
       row.append(choice);
-      list.append(row);
+      (blog && !selectable ? otherList : list).append(row);
       if (!file) {
         detail.textContent = video ? video.id : "글 이미지";
         continue;
@@ -219,6 +233,9 @@ export function mediaManager(options: {
     void (async () => {
       options.lock(true);
       try {
+        // Save the cleared cover before deleting an old cover-only upload.
+        const metadata = options.current()!.document.metadata;
+        if (blog && edited && (metadata.thumbnail === selection.file.url || metadata.cover === selection.file.url)) options.onChange();
         await options.save();
         const result = await options.api<{ draft: Draft }>(`/api/drafts/${selection.draftId}/media/${selection.file.id}`, {
           method: "DELETE",
@@ -233,6 +250,7 @@ export function mediaManager(options: {
     })().catch(options.report);
   });
   return {
+    syncBody,
     writeMetadata,
     preview: () => {
       syncBody();
@@ -261,7 +279,7 @@ export function mediaManager(options: {
     setLocked: (locked: boolean) => {
       refresh.disabled = locked;
       automatic.disabled = locked;
-      for (const button of list.querySelectorAll<HTMLInputElement | HTMLButtonElement>("button, input")) {
+      for (const button of panel.querySelectorAll<HTMLInputElement | HTMLButtonElement>("button, input")) {
         button.disabled = locked || button.dataset.used === "true";
       }
     },

@@ -38,14 +38,17 @@ test("a leading YouTube embed supplies the cover unless the author selected anot
   }
   assert.equal((await images(`${photo}\n\n${video}`)).shareImage, "/assets/img/picture.jpg");
   for (const fields of [{ thumbnail: "cover.jpg" }, { cover: "cover.jpg" }, { gallery: ["cover.jpg"] }]) {
-    assert.equal((await images(video, fields)).shareImage, "/assets/img/posts/cover.jpg");
+    assert.equal((await images(video, fields)).youtubeId, "abcd_ef-123");
+    assert.equal((await images(`${video}\n\n![Cover](/assets/img/posts/cover.jpg)`, fields)).shareImage, "/assets/img/posts/cover.jpg");
   }
   const linked = "[Another video](https://www.youtube.com/watch?v=xyz_123-456)";
   const selected = { thumbnail: "https://youtu.be/xyz_123-456" };
   const manual = await images(`${photo}\n\n${video}\n\n${linked}`, { ...selected, gallery: ["gallery.jpg"] });
   assert.equal(manual.youtubeId, "xyz_123-456");
   assert.equal(manual.shareImage, "/assets/img/share/youtube-xyz_123-456.jpg");
-  assert.deepEqual(manual.previewImages, [manual.shareImage, "/assets/img/posts/gallery.jpg", "/assets/img/picture.jpg"]);
+  assert.deepEqual(manual.previewImages, [manual.shareImage, "/assets/img/picture.jpg"]);
+  assert.equal((await images(photo, selected)).thumbnail, "/assets/img/picture.jpg");
+  assert.equal((await images(`\`${photo}\`\n\n\`${linked}\``, selected)).thumbnail, undefined);
   const linkOnly = await images(linked, selected);
   assert.equal(linkOnly.thumbnail, manual.shareImage);
   assert.equal(linkOnly.hasVideo, false);

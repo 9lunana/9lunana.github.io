@@ -515,6 +515,7 @@ async function save(): Promise<void> {
     report(error);
     throw error;
   }
+  attachments.syncBody();
   const snapshot = read();
   const id = current.id;
   const version = current.version;
@@ -841,6 +842,7 @@ element("preview-tab").addEventListener("click", () => view(true));
 element("save").addEventListener("click", () => void save().catch(() => {}));
 element("download").addEventListener("click", () => {
   if (!current) return;
+  attachments.syncBody();
   const doc = read();
   const content = renderPost(doc, new Map(), true);
   const url = URL.createObjectURL(new Blob([content], { type: "text/markdown;charset=utf-8" }));
