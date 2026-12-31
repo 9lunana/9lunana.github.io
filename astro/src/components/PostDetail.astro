@@ -28,8 +28,8 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-const headerImage = getPostImages(post).previewImages[0];
-const articleImageUrl = new URL(headerImage ?? siteConfig.defaultOgImage, siteConfig.siteUrl).href;
+const { thumbnail: headerImage, shareImage, youtubeId } = getPostImages(post);
+const articleImageUrl = new URL(shareImage, siteConfig.siteUrl).href;
 const outline = headings.filter((heading) => heading.depth === 2);
 const showOutline = outline.length > 1;
 const outlineTitle = localeText(locale, "Contents", "목차");
@@ -118,7 +118,7 @@ const showComments = hasGiscus && (post.data.giscus_comments ?? true) && !redire
   <script slot="head" type="application/ld+json" set:html={articleJsonLd}></script>
   <PostShare slot="header-action" title={post.data.title} url={canonicalPostUrl} locale={locale} />
   <article class="post-header">
-    {headerImage && <img class="post-header-image" src={headerImage} alt="" decoding="async" />}
+    {headerImage && <img class="post-header-image" src={headerImage} data-video={youtubeId ? true : undefined} alt="" decoding="async" />}
     <nav class="post-breadcrumbs" aria-label="글 카테고리">
       <a href={l("/blog/")}>{t(locale, "blog_all")}</a>
       {categoryPaths[0]?.names.map((name, index) => (

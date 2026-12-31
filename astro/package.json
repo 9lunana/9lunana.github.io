@@ -12,9 +12,11 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@astrojs/markdown-remark": "^7.3.2",
+    "@expo-google-fonts/nanum-myeongjo": "^0.4.1",
     "@types/node": "^22.20.5",
     "astro": "^7.4.12",
     "hast-util-raw": "^9.1.0",
+    "sharp": "^0.35.5",
     "typescript": "^5.8.0"
   },
   "overrides": {

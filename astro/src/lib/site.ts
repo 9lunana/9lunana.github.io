@@ -1,9 +1,8 @@
 import { getCollection } from "astro:content";
 import { localizedPath, type Locale } from "./locale";
 import { t } from "./messages";
-import { getPublishedBlogPosts, listBlogCategoryTree } from "./blog";
+import { getPublishedBlogPosts, listBlogCategoryTree, shareImagePath } from "./blog";
 import { siteSettings } from "./settings";
-import defaults from "../../../_data/site-defaults.json";
 
 export const siteConfig = {
   title: siteSettings.siteTitle,
@@ -13,7 +12,7 @@ export const siteConfig = {
   seoDescription: siteSettings.seoDescription,
   seoDescriptionKo: siteSettings.seoDescriptionKo,
   blogDescription: siteSettings.blogDescription,
-  defaultOgImage: siteSettings.defaultOgImage || defaults.defaultOgImage,
+  defaultOgImage: siteSettings.defaultOgImage || shareImagePath("site"),
   xHandle: siteSettings.xUrl.match(/^https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/([\w]+)\/?$/)?.[1],
   socialLinks: [
     ...(siteSettings.email ? [{ label: "email", href: `mailto:${siteSettings.email}` }] : []),

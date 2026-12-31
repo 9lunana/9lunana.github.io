@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fffafa"/>
+      <stop offset=".47" stop-color="#ffe8e2"/>
+      <stop offset=".8" stop-color="#ffa986"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#ffceb2"/>
+      <stop offset="1" stop-color="#b76178"/>
+    </linearGradient>
+    <linearGradient id="rock" x2="0" y2="1">
+      <stop stop-color="#7c354e"/>
+      <stop offset="1" stop-color="#51243f"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v630H0z"/>
+  <circle cx="862" cy="440" r="75" fill="#fff6df"/>
+  <path fill="#f69d91" d="M0 420l91-18 125 39 91-15 61 14 114-39 22 4 12-6 46 17 28 2 23 14 104 22 47-11 75 12 85-21 21-11 15 2 38-17 67 21 135-27v111H0z"/>
+  <path fill="#e28080" d="M0 340l66 24 30-3 27 14 19-2 71 26 39-4 68 26 32 3 77 30 27-6 40 9 59 3 61 16 69-1 85 31H0z"/>
+  <path fill="#c45b6a" d="M1200 341l-55 13-43 21-16-1-65 37-28 2-43 28-51 21-61 4-87 27-118 12h567z"/>
+  <path fill="#a54760" d="M0 396l54 18 41-4 77 28 55-2 60 15 66 10 49 16 123 8 126 19H0z"/>
+  <path fill="url(#water)" d="M0 503h1200v127H0z"/>
+  <path fill="#fff1d5" d="M743 504l218 1-93 4 68 3-106 6 67 2-5 3-91-1 32-5-59-2 67-5zm79 24h104l-62 4zm-27 12h95l-31 4zm60 15 73 3h-97zm-20 22 46 3h-75zm42 19 24 3h-50z"/>
+  <path stroke="#fff1d5" opacity=".55" stroke-width="2" d="M530 518h142m38 11h60m-370 14h230m-50 24h140m-74 15h52m46 24h155m103-63h65"/>
+  <path fill="url(#rock)" d="M0 433l98 36 104 9 88 23 81 11 67 10-155 4 33 7 75 3 142 37-181 17L0 584zM1200 404l-55 25-33 20-25-2-28 12-17 18-35 9-78 20 99 4-36 11 208 3z"/>
+  <path fill="#381e36" d="M0 486l77 20 36 20 98 20 58 24 74 12 50 19 135 12 49 17H0zm1200-4-96 32-16 20-37 4-42 17-48 10 120 7-29 15-43 8-67 35h258z"/>
+  <path fill="#6a3745" d="M196 330q15-3 27 7 5-12 27-15-18 7-25 21-6-7-29-13zm74-24q10-2 17 5 5-9 20-10-13 4-18 14-7-6-19-9zm12 44q8-1 14 4 4-6 15-6-9 3-14 10-5-5-15-8z"/>
+</svg>

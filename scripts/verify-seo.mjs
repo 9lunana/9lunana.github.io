@@ -11,6 +11,7 @@ const all = (node, predicate) => [...(predicate(node) ? [node] : []), ...(node.c
 const text = (node) => (node?.nodeName === "#text" ? node.value : (node?.childNodes ?? []).map(text).join(""));
 const sitemap = await fs.readFile(path.join(root, "sitemap.xml"), "utf8");
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1].replaceAll("&amp;", "&"));
+const shareFiles = new Set();
 let articles = 0;
 for (const url of urls) {
   const pathname = new URL(url).pathname;
@@ -35,7 +36,11 @@ for (const url of urls) {
   const locale = pathname.startsWith("/ko/") ? "ko" : "en";
   assert.equal(attr(elements("html")[0], "lang"), locale, `${url}: page language`);
 
+  const image = new URL(meta("og:image"));
+  assert.equal(meta("twitter:image"), image.href, `${url}: Twitter and Open Graph images must match`);
+  if (image.origin === new URL(url).origin && image.pathname.startsWith("/assets/img/share/")) shareFiles.add(image.pathname);
   if (pathname === "/" || pathname === "/ko/") {
+    assert.equal(image.href, new URL(settings.defaultOgImage || "/assets/img/share/site.jpg", url).href, `${url}: site sharing image`);
     assert.equal(meta("description"), locale === "ko" ? settings.seoDescriptionKo : settings.seoDescription);
     const introduction = all(document, (node) => attr(node, "class")?.split(" ").includes("blog-masthead-description"))[0];
     assert.equal(text(introduction).trim(), locale === "ko" ? settings.blogDescriptionKo : settings.blogDescription);
@@ -47,10 +52,15 @@ for (const url of urls) {
     assert.ok(!meta("description").startsWith("Posts in"), "Korean category descriptions must be localized");
   if (attr(elements("main")[0], "class")?.split(" ").includes("blog-post-content")) {
     const headerImage = elements("img").find((node) => attr(node, "class")?.split(" ").includes("post-header-image"));
-    const expectedImage = new URL(attr(headerImage, "src") ?? (settings.defaultOgImage || defaults.defaultOgImage), url).href;
-    assert.equal(meta("og:image"), expectedImage, `${url}: share the post's selected image`);
-    assert.equal(meta("twitter:image"), expectedImage, `${url}: Twitter card image`);
+    const selected = attr(headerImage, "src") || settings.defaultOgImage;
+    if (selected) assert.equal(image.href, new URL(selected, url).href, `${url}: share the post's selected image`);
+    else {
+      assert.equal(image.origin, new URL(url).origin);
+      assert.match(image.pathname, /^\/assets\/img\/share\/post-[a-f0-9]+\.jpg$/, `${url}: text-only post must have a title card`);
+    }
   }
+  const projectImage = elements("img").find((node) => attr(node, "class")?.split(" ").includes("project-detail-image"));
+  if (projectImage) assert.equal(image.href, new URL(attr(projectImage, "src"), url).href, `${url}: share the project's cover`);
   for (const script of elements("script").filter((node) => attr(node, "type") === "application/ld+json")) {
     const schema = JSON.parse(text(script));
     if (schema["@type"] !== "Article") continue;
@@ -61,6 +71,10 @@ for (const url of urls) {
     assert.equal(schema.mainEntityOfPage, url, `${url}: article canonical`);
   }
 }
+for (const file of shareFiles) {
+  const bytes = await fs.readFile(path.join(root, file));
+  assert.ok(bytes.readUInt16BE(0) === 0xffd8 && bytes.readUInt16BE(bytes.length - 2) === 0xffd9, `${file}: expected a JPEG`);
+}
 console.log(
-  `[verify-seo] ${urls.length} canonical pages and ${articles} articles: localized metadata, independent search descriptions and article images OK`
+  `[verify-seo] ${urls.length} canonical pages, ${articles} articles and ${shareFiles.size} generated images: localized metadata and sharing images OK`
 );

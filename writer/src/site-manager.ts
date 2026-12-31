@@ -31,7 +31,7 @@ const settingFields: Record<"site" | "resources" | "privacy", SettingField[]> = 
       path: "defaultOgImage",
       label: "공유 기본 이미지 주소",
       max: 2000,
-      note: "이미지 주소 또는 /assets/ 경로. 비워 두면 사이트 기본 공유 이미지를 사용합니다.",
+      note: "이미지 주소 또는 /assets/ 경로. 비워 두면 대표 이미지가 없는 글에는 글 제목을, 그 밖의 페이지에는 사이트 이름을 담은 공유 카드를 사용합니다.",
     },
     { path: "latestPostsLimit", label: "홈 화면 최근 글 수", type: "number", min: 1, limit: 20 },
   ],

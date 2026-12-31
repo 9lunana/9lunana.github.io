@@ -1197,6 +1197,12 @@ html.post-share-is-open {
     padding-top: 0.5rem;
   }
 
+  /* Keep text baked into video thumbnails clear of the byline. */
+  .post-header-image[data-video] {
+    mask-image: linear-gradient(90deg, transparent 30%, black 64%, black 80%, transparent), linear-gradient(to top, transparent 7%, black 60%);
+    mask-composite: intersect;
+  }
+
   .post-body {
     padding: 0.6rem 0;
     font-size: 1rem;

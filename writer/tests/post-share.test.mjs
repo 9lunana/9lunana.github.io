@@ -1,20 +1,46 @@
 import { before, test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { build } from "esbuild";
 import { JSDOM } from "jsdom";
 
-let postShareLinks, initPostShare;
+let postShareLinks, initPostShare, getPostImages;
 before(async () => {
   await mkdir(".test-build", { recursive: true });
   for (const [name, source] of [
     ["post-share-links", "../astro/src/lib/postShare.ts"],
     ["post-share-ui", "../astro/src/scripts/post-share.ts"],
+    ["post-share-images", "../astro/src/lib/blog.ts"],
   ]) {
-    await build({ entryPoints: [source], outfile: `.test-build/${name}.mjs`, bundle: true, format: "esm", platform: "node" });
+    await build({ entryPoints: [source], outfile: `.test-build/${name}.mjs`, bundle: true, format: "esm", platform: "node", packages: "external" });
   }
   ({ postShareLinks } = await import("../.test-build/post-share-links.mjs"));
   ({ initPostShare } = await import("../.test-build/post-share-ui.mjs"));
+  ({ getPostImages } = await import("../.test-build/post-share-images.mjs"));
+});
+
+test("a leading YouTube embed supplies the cover unless the author selected another image", async () => {
+  const { markdownYoutube } = await import("../../astro/markdown-youtube.mjs");
+  const astroRequire = createRequire(new URL("../../astro/package.json", import.meta.url));
+  const { createMarkdownProcessor } = await import(astroRequire.resolve("@astrojs/markdown-remark"));
+  const processor = await createMarkdownProcessor({ remarkPlugins: [markdownYoutube] });
+  async function images(body, fields = {}) {
+    return getPostImages({ body, data: { title: "Test", ...fields }, rendered: { html: (await processor.render(body)).code } });
+  }
+  const video = "https://youtu.be/abcd_ef-123?t=90";
+  const photo = "![Photo](/assets/img/picture.jpg)";
+  for (const source of [video, `<p data-youtube="true" data-width="500">${video}</p>`]) {
+    const result = await images(`${source}\n\n${photo}`);
+    assert.equal(result.thumbnail, "/assets/img/share/youtube-abcd_ef-123.jpg");
+    assert.equal(result.previewImages[0], result.thumbnail);
+    assert.equal(result.shareImage, result.thumbnail);
+  }
+  assert.equal((await images(`${photo}\n\n${video}`)).shareImage, "/assets/img/picture.jpg");
+  for (const fields of [{ thumbnail: "cover.jpg" }, { cover: "cover.jpg" }, { gallery: ["cover.jpg"] }]) {
+    assert.equal((await images(video, fields)).shareImage, "/assets/img/posts/cover.jpg");
+  }
+  assert.equal((await images(`[link](${video})\n\n    ${video}`)).hasVideo, false);
 });
 
 test("share destinations preserve Korean titles and canonical locale paths without tracking queries or fragments", () => {

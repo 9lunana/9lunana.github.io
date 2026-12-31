@@ -22,6 +22,30 @@ async function fixture(page) {
   return external;
 }
 
+test("search, article and sharing use the same local image for video posts", async ({ page, request }) => {
+  const external = await fixture(page);
+  const index = await (await request.get("/ko/blog/search-index.json")).json();
+  const videos = index.filter((post) => !post.external && post.hasVideo && post.thumbnail?.startsWith("/assets/"));
+  const post = videos.find((item) => item.thumbnail.startsWith("/assets/img/share/youtube-")) ?? videos[0];
+  test.skip(!post, "No public Korean video post with a local cover");
+  const { thumbnail, title } = post;
+  const article = new URL(post.href, origin).href;
+  await page.goto(origin + "/ko/blog/search/#q=" + encodeURIComponent(title));
+  const preview = page.locator(`.post-card-media[href="${article}"] [data-video] img`);
+  await expect(preview).toHaveAttribute("src", origin + thumbnail);
+  await preview.scrollIntoViewIfNeeded();
+  await expect.poll(() => preview.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+  expect(external.every((url) => url === tracker)).toBe(true);
+  await preview.click();
+  await expect(page).toHaveURL(article);
+  await expect(page.locator(".post-header-image")).toHaveAttribute("src", thumbnail);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", origin + thumbnail);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", origin + thumbnail);
+  const id = thumbnail.match(/^\/assets\/img\/share\/youtube-([\w-]{11})\.jpg$/)?.[1];
+  if (id) await expect(page.locator("iframe.youtube-player").first()).toHaveAttribute("src", new RegExp(`/embed/${id}(?:[?]|$)`));
+  expect(external.every((url) => url === tracker || url.startsWith("https://www.youtube-nocookie.com/embed/"))).toBe(true);
+});
+
 for (const signal of ["dnt", "gpc", "none"]) {
   test(`Umami and external media requests under ${signal}`, async ({ page }) => {
     const external = await fixture(page);

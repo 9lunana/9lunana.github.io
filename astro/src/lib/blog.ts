@@ -1,4 +1,5 @@
 import type { CollectionEntry } from "astro:content";
+import { createHash } from "node:crypto";
 import { categoryName } from "../../../shared/category";
 import { slugify } from "../../../shared/slug";
 import { contentLocale, localizedPath, type Locale } from "./locale";
@@ -583,22 +584,38 @@ export function listBlogPosts(posts: CollectionEntry<"blog">[], locale: Locale):
   return published.sort((a, b) => Number(b.data.pinned === true) - Number(a.data.pinned === true));
 }
 
+export function shareImagePath(key: string) {
+  return `/assets/img/share/${key}.jpg`;
+}
+
 export function getPostImages(post: CollectionEntry<"blog">) {
-  const thumbnail = normalizeAssetPath(post.data.thumbnail ?? post.data.cover, "assets/img/posts");
+  const cover = normalizeAssetPath(post.data.thumbnail || post.data.cover, "assets/img/posts");
   const gallery = normalizeGallery(post.data.gallery);
   const bodyImages = extractPostImageUrls(post.body);
-  const previewImages = [...new Set([...(thumbnail ? [thumbnail] : []), ...gallery, ...bodyImages])];
-  return { thumbnail, previewImages };
+  const html = post.rendered?.html ?? "";
+  // Only the Markdown renderer's normalized embeds qualify, never inline links or code examples.
+  const video = /<a class="youtube-preview" href="https:\/\/youtu\.be\/([\w-]{11})[?"]/.exec(html);
+  const hasVideo = Boolean(video) || /<video\b/i.test(html);
+  const firstImage = html.search(/<img\b/i);
+  const youtubeId = !cover && !gallery.length && video && (firstImage < 0 || video.index < firstImage) ? video[1] : undefined;
+  const previewImages = [...new Set([...(cover ? [cover] : []), ...gallery, ...bodyImages])];
+  let shareKey: string | undefined;
+  if (youtubeId) {
+    shareKey = `youtube-${youtubeId}`;
+    previewImages.unshift(shareImagePath(shareKey));
+  } else if (!previewImages.length && !siteSettings.defaultOgImage) {
+    // Title cards are for sharing only. Keep text-only listings compact.
+    shareKey = `post-${createHash("sha256").update(post.data.title).digest("hex").slice(0, 16)}`;
+  }
+  const thumbnail = previewImages[0];
+  const shareImage = shareKey ? shareImagePath(shareKey) : thumbnail || siteSettings.defaultOgImage;
+  return { thumbnail, previewImages, hasVideo, shareImage, shareKey, youtubeId };
 }
 
 export function toBlogSummary(post: CollectionEntry<"blog">): BlogSummary {
   const { year, slug } = getPostRoute(post);
   const { href, external } = getBlogHref(post);
-  const { thumbnail, previewImages } = getPostImages(post);
-  const html = post.rendered?.html ?? "";
-  const hasYoutube = /<a\b[^>]*\bclass=["']youtube-preview["']/i.test(html);
-  const hasVideo = hasYoutube || /<video\b/i.test(html);
-  if (hasYoutube && !previewImages.length) previewImages.push("/assets/img/video-poster.svg");
+  const { thumbnail, previewImages, hasVideo } = getPostImages(post);
 
   return {
     pinned: post.data.pinned === true,
