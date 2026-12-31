@@ -931,7 +931,7 @@ function renderList() {
     libraryTab === "orphan"
       ? "저장소에서 원래 경로를 찾지 못했습니다. 작업본은 그대로 보관됩니다."
       : libraryTab === "unpublished"
-        ? "저장소에 비공개로 표시된 글입니다. 처음부터 비공개였던 글도 포함됩니다."
+        ? "블로그에는 표시되지 않지만 원문은 공개 GitHub 저장소에 남아 있습니다."
         : "";
   note.hidden = !note.textContent;
   for (const item of entries) {
