@@ -9,6 +9,7 @@ naver_date: 2025-12-09
 naver_url: https://blog.naver.com/martin-lee/224103000768
 tags:
   - 일상·생각
+thumbnail: https://youtu.be/UiPjwJEoey4
 title: 주말 동안 한 생각 정리
 translation_key: 2025-12-09-weekend-thoughts
 ---

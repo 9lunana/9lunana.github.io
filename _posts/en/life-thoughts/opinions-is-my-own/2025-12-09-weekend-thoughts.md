@@ -9,6 +9,7 @@ naver_date: 2025-12-09
 naver_url: https://blog.naver.com/martin-lee/224103000768
 tags:
   - daily-life-and-thoughts
+thumbnail: https://youtu.be/UiPjwJEoey4
 title: Sorting Through My Weekend Thoughts
 translation_key: 2025-12-09-weekend-thoughts
 ---

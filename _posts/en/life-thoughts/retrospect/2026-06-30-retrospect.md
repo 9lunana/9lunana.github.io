@@ -10,7 +10,7 @@ slug: 2026-half-retrospect
 tags:
   - retrospect
   - life
-thumbnail: /assets/img/posts/covers/midyear-journal.jpg
+thumbnail: https://youtu.be/U0TXIXTzJEY
 title: Looking Back on the First Half of 2026
 translation_key: 2026-06-30-retrospect
 ---

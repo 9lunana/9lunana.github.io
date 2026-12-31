@@ -9,6 +9,7 @@ naver_date: 2026-10-09
 naver_url: https://blog.naver.com/martin-lee/224435902708
 tags:
   - daily-life-and-thoughts
+thumbnail: https://youtu.be/JNy_pVfs6yQ
 title: Why Does It Feel Like This Moment Will Last Forever?
 translation_key: 2026-10-09-will-this-moment-last
 ---
