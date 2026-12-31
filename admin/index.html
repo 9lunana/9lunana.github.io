@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https: blob:; connect-src 'self' https://blog-writer.yonayonay.workers.dev; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'self'"><meta name="writer-api" content="https://blog-writer.yonayonay.workers.dev"><title>Admin · Yona&#39;s thoughts</title><link rel="stylesheet" href="/_astro/admin.CxM05_ZD.css"></head><body><header class="writer-header">
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https: blob:; connect-src 'self' https://blog-writer.yonayonay.workers.dev; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'self'"><meta name="writer-api" content="https://blog-writer.yonayonay.workers.dev"><title>Admin · Yona&#39;s thoughts</title><link rel="stylesheet" href="/_astro/admin.BTTYIk4u.css"></head><body><header class="writer-header">
   <a class="brand" href="https://9lunana.github.io"><span id="admin-site-title">사이트 관리</span><span> / admin</span></a>
   <div class="header-actions"><span id="save-status" role="status">연결 중</span><button id="logout" hidden>로그아웃</button></div>
 </header>
@@ -606,9 +606,19 @@
           </div>
         </section>
         <section id="media-manager" class="media-manager" hidden>
-          <h3>첨부 이미지 관리</h3>
-          <button id="media-refresh" type="button">저장하고 목록 새로고침</button>
-          <p id="media-count" role="status"></p>
+          <div class="media-heading">
+            <h3>첨부 이미지 관리</h3>
+            <span id="media-count" role="status"></span>
+            <button id="media-refresh" type="button">저장하고 목록 새로고침</button>
+          </div>
+          <div id="thumbnail-settings" hidden>
+            <div>
+              <strong>대표 이미지</strong>
+              <span id="thumbnail-summary" role="status"></span>
+              <p>글 목록과 링크 공유에 사용할 사진이나 YouTube 썸네일을 선택하세요.</p>
+            </div>
+            <label><input type="radio" name="post-thumbnail" id="thumbnail-auto" value="" />자동 선택</label>
+          </div>
           <div id="media-list" class="media-list"></div>
         </section>
       </div>
@@ -700,4 +710,4 @@
     <div class="dialog-actions"><button id="insert-cancel" type="button">취소</button><button class="primary" type="submit">추가</button></div>
   </form>
 </dialog>
-<noscript>글쓰기를 사용하려면 JavaScript를 활성화해 주세요.</noscript><script type="module" src="/_astro/admin.astro_astro_type_script_index_0_lang.i0zs9fAj.js"></script></body></html>
+<noscript>글쓰기를 사용하려면 JavaScript를 활성화해 주세요.</noscript><script type="module" src="/_astro/admin.astro_astro_type_script_index_0_lang.DgNZaxRb.js"></script></body></html>
