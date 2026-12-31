@@ -496,10 +496,14 @@ test("YouTube loads in public articles, the editor and preview while list cards 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/ko/blog/2026/2026-half-retrospect/");
   await expectPlayer(".post-body iframe.youtube-player");
+  const article = page.url();
+  const title = await page.locator(".post-header h1").innerText();
+  const thumbnail = `/assets/img/share/youtube-${videoId}.jpg`;
+  await expect(page.locator(".post-header-image")).toHaveAttribute("src", thumbnail);
   await page.goto("/ko/blog/");
-  await page.getByRole("searchbox").fill("낙관적 비관주의");
-  const videoCard = page.locator('#blog-inline-search-results .post-card-media[href*="optimistic-pessimism"] .post-card-preview--1 img').first();
-  await expect(videoCard).toHaveAttribute("src", new URL("/assets/img/posts/covers/dandelion-piano.jpg", page.url()).href);
+  await page.getByRole("searchbox").fill(title);
+  const videoCard = page.locator(`#blog-inline-search-results .post-card-media[href="${article}"] .post-card-preview[data-video] img`);
+  await expect(videoCard).toHaveAttribute("src", new URL(thumbnail, article).href);
   await videoCard.scrollIntoViewIfNeeded();
   await expect.poll(() => videoCard.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator("iframe.youtube-player")).toHaveCount(0);
