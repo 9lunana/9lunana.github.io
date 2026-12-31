@@ -1048,24 +1048,98 @@ dialog::backdrop {
 .media-manager {
   margin: 0.75rem 0;
 }
+.media-heading,
+#thumbnail-settings {
+  display: flex;
+  gap: 0.35rem 0.8rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.media-heading button {
+  margin-inline-start: auto;
+}
+#media-count,
+#thumbnail-settings p,
+.media-choice small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+#thumbnail-settings {
+  justify-content: space-between;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+#thumbnail-summary {
+  margin-inline-start: 0.4rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+#thumbnail-settings p {
+  margin: 0.2rem 0 0;
+}
+#thumbnail-settings label,
+.media-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  min-height: 44px;
+}
+.media-manager label {
+  cursor: pointer;
+}
+.media-manager input[type="radio"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  accent-color: var(--accent);
+}
 .media-list {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: 0.6rem;
 }
 .media-item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.media-item:has(label:hover) {
+  border-color: var(--accent);
+}
+.media-item:has(:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.media-choice {
+  flex: 1;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.media-choice small {
+  display: block;
 }
 .media-item img {
-  width: 64px;
-  height: 64px;
+  width: clamp(3rem, 20vw, 5.5rem);
+  height: 3.5rem;
   object-fit: contain;
+  border-radius: 4px;
+  background: var(--surface-muted);
+  flex: none;
 }
-.media-item span {
-  flex: 1;
-  min-width: 140px;
+.media-item button {
+  flex: none;
+  padding-inline: 0.6rem;
+}
+.media-item button:disabled {
+  cursor: not-allowed;
 }
 
 #nav-extra {

@@ -162,6 +162,8 @@ const details = collectionEditor(scheduleSave);
 const attachments = mediaManager({
   api,
   current: () => current,
+  body: composer.getBody,
+  onChange: scheduleSave,
   isLocked: () => locked || scheduled(),
   lock: setLocked,
   save,
@@ -287,6 +289,7 @@ function read(): PostDocument {
     else delete metadata.author;
   }
   if (selectedCollection === "blog") {
+    attachments.writeMetadata(metadata);
     // Leave a new translation's inherited choice unset until the author changes it.
     if (inheritsPin(doc) && !pinEdited) delete metadata.pinned;
     else if (pinned.checked) metadata.pinned = true;
@@ -599,6 +602,7 @@ function scheduleSave() {
   clearTimeout(timer);
   if (composer.isComposing()) return;
   cacheDraft();
+  attachments.bodyChanged();
   timer = setTimeout(() => {
     void save().catch(() => {});
   }, 1500);
@@ -781,9 +785,10 @@ function updatePreview() {
   const cover = element<HTMLImageElement>("preview-cover");
   cover.alt = selectedCollection === "about" ? "프로필 사진 미리보기" : "표지 미리보기";
   let image = String(selectedCollection === "about" ? (profile.image ?? "") : (metadata[selectedCollection === "books" ? "cover" : "img"] ?? ""));
+  if (selectedCollection === "blog") image = attachments.preview();
   if (image.startsWith("assets/")) image = "/" + image;
   if (image && !image.includes("/")) image = "/assets/img/" + image;
-  cover.hidden = selectedCollection === "blog" || !safeImage(image);
+  cover.hidden = !safeImage(image);
   cover.classList.toggle("preview-avatar", selectedCollection === "about");
   cover.classList.toggle("preview-avatar--square", selectedCollection === "about" && profile.image_circular !== true);
   cover.dataset.source = image;
@@ -1209,7 +1214,7 @@ async function attach(input: File | File[], target: "body" | "cover" | "img" | "
     scheduleSave();
     await save();
   } finally {
-    attachments.changed();
+    attachments.reload();
     setLocked(false);
   }
 }

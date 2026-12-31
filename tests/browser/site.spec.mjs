@@ -498,8 +498,8 @@ test("YouTube loads in public articles, the editor and preview while list cards 
   await expectPlayer(".post-body iframe.youtube-player");
   const article = page.url();
   const title = await page.locator(".post-header h1").innerText();
-  const thumbnail = `/assets/img/share/youtube-${videoId}.jpg`;
-  await expect(page.locator(".post-header-image")).toHaveAttribute("src", thumbnail);
+  const thumbnail = await page.locator(".post-header-image").getAttribute("src");
+  expect(thumbnail).toMatch(/^\/assets\//);
   await page.goto("/ko/blog/");
   await page.getByRole("searchbox").fill(title);
   const videoCard = page.locator(`#blog-inline-search-results .post-card-media[href="${article}"] .post-card-preview[data-video] img`);
@@ -887,4 +887,90 @@ test("joint immediate publication, withdrawal and republishing keep the two lang
     expect(post.content).toContain("Private changes " + post.path.split("/")[1]);
     expect(published.some((p) => p.path === post.path)).toBe(true);
   }
+});
+
+test("a blog thumbnail can use a video link or a cover-only attachment, then return to automatic selection", async ({ page, request }) => {
+  await page.route("https://i.ytimg.com/vi/*/mqdefault.jpg", (route) => {
+    const id = new URL(route.request().url()).pathname.split("/")[2];
+    return route.fulfill({ path: `astro/dist/assets/img/share/youtube-${id}.jpg` });
+  });
+  await page.setViewportSize({ width: 1280, height: 860 });
+  await page.goto("/admin/");
+  await page.locator("#login-link").click();
+  await page.locator("#new-post").click();
+  await page.locator("#title").fill("대표 이미지 선택 검증");
+  await page.locator("#title").blur();
+  await page.locator("#slug").fill("thumbnail-choice");
+  await page.locator("#source-tab").click();
+  const body = page.locator("#body");
+  const text = [
+    "https://youtu.be/U0TXIXTzJEY",
+    "[두 번째](https://www.youtube.com/watch?v=5DDwuNQ1fsE)",
+    "[중복](https://youtu.be/5DDwuNQ1fsE?t=60)",
+    "`https://youtu.be/nCfntaYBeqs`",
+    "[채널](https://www.youtube.com/@example)",
+  ].join("\n\n");
+  await body.fill(text);
+  const picker = page.locator("#media-manager");
+  const auto = picker.getByRole("radio", { name: "자동 선택" });
+  const video = picker.getByRole("radio", { name: "YouTube 2 대표 이미지" });
+  const photo = picker.getByRole("radio", { name: "사진 1 대표 이미지" });
+  await expect(picker.getByRole("radio")).toHaveCount(3);
+  await expect(auto).toBeChecked();
+  await expect(page.locator("#thumbnail-summary")).toContainText("YouTube 1");
+  await video.check();
+  await page.locator("#preview-tab").click();
+  await expect(page.locator("#preview-cover")).toHaveAttribute("src", /\/5DDwuNQ1fsE\/mqdefault.jpg$/);
+  await page.locator("#source-tab").click();
+  await page.locator("#image-file").setInputFiles("tests/browser/fixtures/small.png");
+  await expect(body).toHaveValue(/\/api\/media\//);
+  await expect(video).toBeChecked();
+  await body.fill(text);
+  const remove = picker.getByRole("button", { name: "삭제" });
+  await expect(remove).toBeEnabled();
+  await photo.check();
+  await expect(remove).toBeDisabled();
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 860 });
+    await expect.poll(() => picker.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    const body = await picker.screenshot({ path: `reports/thumbnail-picker-${width}.png` });
+    await test.info().attach(`thumbnail-picker-${width}`, { body, contentType: "image/png" });
+  }
+  await accessible(page);
+  const save = async () => {
+    await page.locator("#save").click();
+    await expect(page.locator("#save-status")).toHaveText("모든 변경사항 저장됨");
+  };
+  await save();
+  await page.reload();
+  await page.locator("#post-list button").filter({ hasText: "대표 이미지 선택 검증" }).click();
+  await expect(photo).toBeChecked();
+  await expect(remove).toBeDisabled();
+  await video.check();
+  await expect(remove).toBeEnabled();
+  await save();
+  await page.locator("#media-refresh").click();
+  await expect(video).toBeChecked();
+  const publish = async () => {
+    await page.locator("#publish").click();
+    await page.locator("#publish-dialog button[value=publish]").click();
+    await expect(page.locator("#save-status")).toHaveText("발행 완료");
+    const state = await (await request.get("http://127.0.0.1:8789/test/state")).json();
+    return state.posts.find((post) => post.path.endsWith("-thumbnail-choice.md")).content;
+  };
+  const linked = await publish();
+  expect(linked).toContain("thumbnail: https://youtu.be/5DDwuNQ1fsE");
+  expect(linked).toContain("[두 번째](https://www.youtube.com/watch?v=5DDwuNQ1fsE)");
+  await expect(video).toBeChecked();
+  await photo.check();
+  const covered = await publish();
+  expect(covered).toMatch(/^thumbnail: \/assets\/img\/posts\/.+\.png$/m);
+  expect(covered).not.toContain("/api/media/");
+  await expect(photo).toBeChecked();
+  await expect(remove).toBeDisabled();
+  await expect(picker.getByRole("radio")).toHaveCount(4);
+  await auto.check();
+  expect(await publish()).not.toContain("thumbnail:");
+  await expect(auto).toBeChecked();
+  await expect(page.locator("#thumbnail-summary")).toContainText("YouTube 1");
 });

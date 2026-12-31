@@ -41,8 +41,12 @@ test("search, article and sharing use the same local image for video posts", asy
   await expect(page.locator(".post-header-image")).toHaveAttribute("src", thumbnail);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", origin + thumbnail);
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", origin + thumbnail);
-  const id = thumbnail.match(/^\/assets\/img\/share\/youtube-([\w-]{11})\.jpg$/)?.[1];
-  if (id) await expect(page.locator("iframe.youtube-player").first()).toHaveAttribute("src", new RegExp(`/embed/${id}(?:[?]|$)`));
+  // The selected thumbnail may belong to a different video. Only article embeds create players.
+  const html = await (await request.get(post.href)).text();
+  const embeds = [...html.matchAll(/<a class="youtube-preview" href="https:\/\/youtu\.be\/([\w-]{11})[?"]/g)];
+  const players = page.locator("iframe.youtube-player");
+  await expect(players).toHaveCount(embeds.length);
+  for (const [index, [, id]] of embeds.entries()) await expect(players.nth(index)).toHaveAttribute("src", new RegExp(`/embed/${id}(?:[?]|$)`));
   expect(external.every((url) => url === tracker || url.startsWith("https://www.youtube-nocookie.com/embed/"))).toBe(true);
 });
 

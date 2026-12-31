@@ -69,6 +69,28 @@ function bodyTemplate(value: string) {
   template.innerHTML = cleanHtml(markdown.parse(value, { async: false }) as string);
   return template;
 }
+// Read the same sanitized markup as the editor, without loading any players.
+export function postMedia(value: string) {
+  const sources = new Set<string>();
+  let first: string | undefined;
+  for (const node of bodyTemplate(value).content.querySelectorAll("img[src], p[data-youtube], a[href]")) {
+    if (node.closest("code, pre")) continue;
+    const link = node.tagName === "A";
+    let source: string;
+    if (node.tagName === "IMG") {
+      source = node.getAttribute("src")!;
+      if (source.startsWith("assets/")) source = "/" + source;
+      if (!safeImage(source)) continue;
+    } else {
+      const video = youtubeVideo(link ? node.getAttribute("href")! : (node.textContent ?? "").trim());
+      if (!video) continue;
+      source = "https://youtu.be/" + video.id;
+    }
+    sources.add(source);
+    if (!link) first ??= source;
+  }
+  return { sources, first };
+}
 export function editorBody(value: string): string {
   const template = bodyTemplate(value);
   // ProseMirror list items require a leading paragraph before block media.

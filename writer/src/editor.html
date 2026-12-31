@@ -606,9 +606,19 @@
           </div>
         </section>
         <section id="media-manager" class="media-manager" hidden>
-          <h3>첨부 이미지 관리</h3>
-          <button id="media-refresh" type="button">저장하고 목록 새로고침</button>
-          <p id="media-count" role="status"></p>
+          <div class="media-heading">
+            <h3>첨부 이미지 관리</h3>
+            <span id="media-count" role="status"></span>
+            <button id="media-refresh" type="button">저장하고 목록 새로고침</button>
+          </div>
+          <div id="thumbnail-settings" hidden>
+            <div>
+              <strong>대표 이미지</strong>
+              <span id="thumbnail-summary" role="status"></span>
+              <p>글 목록과 링크 공유에 사용할 사진이나 YouTube 썸네일을 선택하세요.</p>
+            </div>
+            <label><input type="radio" name="post-thumbnail" id="thumbnail-auto" value="" />자동 선택</label>
+          </div>
           <div id="media-list" class="media-list"></div>
         </section>
       </div>

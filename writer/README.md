@@ -193,6 +193,9 @@ All settings sections share a working copy. “저장하고 반영” commits `_
 ## Attachment cleanup and unpublishing
 
 Open **첨부 이미지 관리** to save pending changes, view attachment usage and size, and delete unused private images.
+For blog posts, choose **대표 이미지** from attachments, article images, or YouTube videos and links. The choice autosaves in the draft.
+Publication writes an image path or a YouTube URL to `thumbnail`. The site builds a local JPEG for a selected video without changing the body.
+**자동 선택** clears the override and restores the gallery or the first image or embedded video.
 Used body/cover/profile images, stale revisions, and publication locks prevent deletion. All D1 chunks are deleted together; public repository images remain.
 The operation is permanent, and the reclaimed attachment slot can be reused. No additional D1 migration is needed.
 

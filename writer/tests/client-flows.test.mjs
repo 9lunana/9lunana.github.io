@@ -711,6 +711,44 @@ test("unpublish confirmation resets on cancel, keeps the working copy and expose
   assert.equal(working.trashedAt, undefined);
 });
 
+test("blog thumbnails preserve legacy covers until changed, survive an in-flight save and reset between drafts", async () => {
+  const ui = await setup();
+  await ui.click("new-post");
+  ui.edit("title", "Images");
+  await ui.click("save");
+  const draft = ui.drafts.get("draft-1");
+  const body = '![Photo](/assets/img/photo.png)\n\n<p data-youtube="true" data-width="500">https://youtu.be/abcd_ef-123?t=5</p>';
+  draft.document.body = body;
+  Object.assign(draft.document.metadata, { cover: "legacy.jpg", gallery: ["gallery.jpg", "/assets/img/photo.png"] });
+  document.querySelector("#post-list .post-item").click();
+  await settle();
+  const choice = (src) => document.querySelector('#media-list input[value="' + src + '"]');
+  assert.ok(choice("/assets/img/posts/legacy.jpg").checked);
+  assert.equal(document.querySelectorAll("#media-list input").length, 4);
+  ui.edit("description", "Updated");
+  await ui.click("save");
+  assert.equal(draft.document.metadata.cover, "legacy.jpg");
+  assert.equal(draft.document.metadata.thumbnail, undefined);
+
+  choice("/assets/img/photo.png").click();
+  const wait = ui.holdSave();
+  await ui.click("save");
+  choice("https://youtu.be/abcd_ef-123").click();
+  wait.resolve();
+  await settle();
+  await ui.click("save");
+  assert.equal(draft.document.metadata.thumbnail, "https://youtu.be/abcd_ef-123");
+  assert.equal(draft.document.metadata.cover, undefined);
+  assert.equal(draft.document.body, body);
+  await ui.click("thumbnail-auto");
+  await ui.click("save");
+  await ui.click("preview-tab");
+  assert.equal(draft.document.metadata.thumbnail, undefined);
+  assert.equal(document.getElementById("preview-cover").dataset.source, "/assets/img/posts/gallery.jpg");
+  await ui.click("new-post");
+  assert.equal(document.getElementById("media-manager").hidden, true);
+});
+
 test("attachment management protects used covers and deletes unused images only after confirmation with the saved revision", async () => {
   const ui = await setup();
   await ui.click("manage-books");

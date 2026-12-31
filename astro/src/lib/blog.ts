@@ -2,6 +2,7 @@ import type { CollectionEntry } from "astro:content";
 import { createHash } from "node:crypto";
 import { categoryName } from "../../../shared/category";
 import { slugify } from "../../../shared/slug";
+import { youtubeVideo } from "../../../shared/youtube.mjs";
 import { contentLocale, localizedPath, type Locale } from "./locale";
 import { normalizeAssetPath } from "./content";
 import { siteSettings } from "./settings";
@@ -589,15 +590,18 @@ export function shareImagePath(key: string) {
 }
 
 export function getPostImages(post: CollectionEntry<"blog">) {
-  const cover = normalizeAssetPath(post.data.thumbnail || post.data.cover, "assets/img/posts");
+  const selected = post.data.thumbnail || post.data.cover;
+  const selectedVideo = youtubeVideo(selected ?? "");
+  const cover = selectedVideo ? undefined : normalizeAssetPath(selected, "assets/img/posts");
   const gallery = normalizeGallery(post.data.gallery);
   const bodyImages = extractPostImageUrls(post.body);
   const html = post.rendered?.html ?? "";
-  // Only the Markdown renderer's normalized embeds qualify, never inline links or code examples.
+  // Only embeds qualify automatically. An author can explicitly select a linked video without adding a player.
   const video = /<a class="youtube-preview" href="https:\/\/youtu\.be\/([\w-]{11})[?"]/.exec(html);
   const hasVideo = Boolean(video) || /<video\b/i.test(html);
   const firstImage = html.search(/<img\b/i);
-  const youtubeId = !cover && !gallery.length && video && (firstImage < 0 || video.index < firstImage) ? video[1] : undefined;
+  const leadingVideo = video && (firstImage < 0 || video.index < firstImage) ? video[1] : undefined;
+  const youtubeId = selectedVideo?.id ?? (cover || gallery.length ? undefined : leadingVideo);
   const previewImages = [...new Set([...(cover ? [cover] : []), ...gallery, ...bodyImages])];
   let shareKey: string | undefined;
   if (youtubeId) {
