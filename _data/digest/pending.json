@@ -21,7 +21,7 @@
     "published": "2026-12-29T00:00:00Z"
   },
   {
-    "title": "0x00 Validators Are Going Away, Starting with Hegotá",
+    "title": "0x00 Validators Are Going Away, Starting with Heze",
     "url": "https://blog.ethereum.org/en/2026/12/31/disallow-new-0x00-validators",
     "source": "Ethereum Blog",
     "category": "Blockchain",
@@ -82,6 +82,13 @@
     "source": "DefiLlama Research",
     "category": "Blockchain",
     "published": "2026-12-29T14:25:30Z"
+  },
+  {
+    "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "url": "https://huggingface.co/blog/agentic-resource-discovery",
+    "source": "Hugging Face",
+    "category": "AI",
+    "published": "2026-12-30T00:00:00Z"
   },
   {
     "title": "B.C.’s most popular baby names revealed for 2026",
@@ -630,6 +637,146 @@
     "published": "2026-12-31T15:35:58Z"
   },
   {
+    "title": "시스템 관리자라면 그냥 RSA-4096 쓰고 걱정은 접자",
+    "url": "https://news.hada.io/topic?id=40118",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T04:01:39Z"
+  },
+  {
+    "title": "Ask HN: Claude를 대체할 만한 좋은 대안은 뭐가 있나요?",
+    "url": "https://news.hada.io/topic?id=40120",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T04:31:55Z"
+  },
+  {
+    "title": "Show GN: 유튜브 쇼츠·틱톡 무단 재업로드(불펌) 자동 탐지 로컬 앱 CopyHunt",
+    "url": "https://news.hada.io/topic?id=40123",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T05:46:23Z"
+  },
+  {
+    "title": "The Last Shelf - 읽는 책을 보관하고 보관한 책을 비트토렌트로 공유하는 앱",
+    "url": "https://news.hada.io/topic?id=40124",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T06:31:23Z"
+  },
+  {
+    "title": "내가 원하는 맥은 리눅스다",
+    "url": "https://news.hada.io/topic?id=40126",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T07:01:38Z"
+  },
+  {
+    "title": "AI가 과학 논문에서 찾은 이상 징후, 실수일까 조작일까?",
+    "url": "https://news.hada.io/topic?id=40128",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T08:33:35Z"
+  },
+  {
+    "title": "분석을 꺼도 Codex Desktop이 Git diff 원문을 보냈다는 제보",
+    "url": "https://news.hada.io/topic?id=40130",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T09:31:37Z"
+  },
+  {
+    "title": "다우가 미시시피강에 발암 추정 물질 약 11톤을 방류했다",
+    "url": "https://news.hada.io/topic?id=40133",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T11:32:47Z"
+  },
+  {
+    "title": "AI를 더 야심 차게 활용하는 법 - 속도, 고도, 깊이, 범위",
+    "url": "https://news.hada.io/topic?id=40134",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T11:56:36Z"
+  },
+  {
+    "title": "다니엘 미슬러 - AGI는 이미 온 것 같다. 그런데 Slack 연동으로 왔다",
+    "url": "https://news.hada.io/topic?id=40136",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T12:13:56Z"
+  },
+  {
+    "title": "역사학의 ‘밀레니엄 문제’를 함께 고르는 프로젝트",
+    "url": "https://news.hada.io/topic?id=40137",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T12:32:30Z"
+  },
+  {
+    "title": "Show GN: DeskPing – 설치 없이 PC 웹에서 6대 모바일 AI 비서를 한 사무실처럼 쓰는 워크스페이스",
+    "url": "https://news.hada.io/topic?id=40138",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T12:48:59Z"
+  },
+  {
+    "title": "Show GN: typing.sound - 브라우저에서 키보드 타건음을 녹음하고 링크로 공유하는 도구",
+    "url": "https://news.hada.io/topic?id=40139",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T13:12:16Z"
+  },
+  {
+    "title": "Show GN: AI Heatmap - Claude Code·Codex 사용량을 GitHub 잔디처럼 보여 주는 도구",
+    "url": "https://news.hada.io/topic?id=40140",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T13:29:11Z"
+  },
+  {
+    "title": "원격 조종 없이 축구하는 테슬라 Optimus Gen 3",
+    "url": "https://news.hada.io/topic?id=40141",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T13:32:02Z"
+  },
+  {
+    "title": "Show GN: 정적 블로그에 구현한 3D 지구본 기반 개인 여행 사진 지도",
+    "url": "https://news.hada.io/topic?id=40142",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T14:59:50Z"
+  },
+  {
+    "title": "localhost 하위 도메인은 별도 설정 없이 쓸 수 있음",
+    "url": "https://news.hada.io/topic?id=40144",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T15:41:09Z"
+  },
+  {
+    "title": "아마존에서 산 장난감 폰에 서버 지시로 문자를 보내는 코드가 숨어 있었다",
+    "url": "https://news.hada.io/topic?id=40145",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T15:44:10Z"
+  },
+  {
+    "title": "Tell HN: Anthropic 계정에 등록한 이메일 주소는 절대 바꿀 수 없음",
+    "url": "https://news.hada.io/topic?id=40146",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T15:47:10Z"
+  },
+  {
+    "title": "지독하고도 지독한 지루함 너머에 더없는 기쁨이 있다",
+    "url": "https://news.hada.io/topic?id=40147",
+    "source": "GeekNews",
+    "category": "Reading",
+    "published": "2027-01-01T15:50:10Z"
+  },
+  {
     "title": "2027, PREVIEWED",
     "url": "https://news.polymarket.com/p/2027-previewed",
     "source": "Polymarket",
@@ -642,6 +789,13 @@
     "source": "Government of Canada",
     "category": "Canada",
     "published": "2026-12-30T16:00:00Z"
+  },
+  {
+    "title": "Assault of an inmate at Kent Institution",
+    "url": "https://www.canada.ca/en/correctional-service/news/2026/12/assault-of-an-inmate-at-kent-institution1.html",
+    "source": "Government of Canada",
+    "category": "Canada",
+    "published": "2026-12-31T19:27:17Z"
   },
   {
     "title": "Modified routine at the Pê Sâkâstêw Centre",
@@ -670,6 +824,27 @@
     "source": "Government of Canada",
     "category": "Canada",
     "published": "2026-12-29T16:00:47Z"
+  },
+  {
+    "title": "Tribunal Finds Injury—Certain Steel Racks from China",
+    "url": "https://www.canada.ca/en/international-trade-tribunal/news/2026/12/tribunal-finds-injurycertain-steel-racks-from-china.html",
+    "source": "Government of Canada",
+    "category": "Canada",
+    "published": "2026-12-31T21:10:47Z"
+  },
+  {
+    "title": "Tribunal Initiates Final Injury Inquiry—Paperboard Cups and Containers from China",
+    "url": "https://www.canada.ca/en/international-trade-tribunal/news/2026/12/tribunal-initiates-final-injury-inquirypaperboard-cups-and-containers-from-china.html",
+    "source": "Government of Canada",
+    "category": "Canada",
+    "published": "2026-12-31T21:10:00Z"
+  },
+  {
+    "title": "Tribunal Initiates Inquiry—Interior Wood Doors from China",
+    "url": "https://www.canada.ca/en/international-trade-tribunal/news/2026/12/tribunal-initiates-inquiryinterior-wood-doors-from-china.html",
+    "source": "Government of Canada",
+    "category": "Canada",
+    "published": "2026-12-31T21:10:30Z"
   },
   {
     "title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds",
@@ -826,6 +1001,13 @@
     "published": "2026-12-31T07:29:15Z"
   },
   {
+    "title": "10 outrageous forecasts for 2027",
+    "url": "https://www.coindesk.com/opinion/2027/01/01/10-outrageous-forecasts-for-2027",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2027-01-01T15:46:53Z"
+  },
+  {
     "title": "Judge blocks U.S. approval of single-stock bets on Kalshi, Coinbase and Bitnomial",
     "url": "https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial",
     "source": "CoinDesk",
@@ -852,6 +1034,13 @@
     "source": "CoinDesk",
     "category": "Blockchain",
     "published": "2026-12-30T16:47:55Z"
+  },
+  {
+    "title": "If Senate Banking Committee returns to crypto gatekeeping, here's who the industry faces",
+    "url": "https://www.coindesk.com/policy/2027/01/01/if-senate-banking-committee-returns-to-crypto-gatekeeping-here-s-who-the-industry-faces",
+    "source": "CoinDesk",
+    "category": "Blockchain",
+    "published": "2027-01-01T16:13:16Z"
   },
   {
     "title": "Bitcoin's quantum upgrade needs wallet rules, and now it has a draft",
@@ -922,6 +1111,20 @@
     "source": "Harness Blog",
     "category": "AI",
     "published": "2026-12-28T00:00:00Z"
+  },
+  {
+    "title": "AI Powered DevOps: How It Works for Engineering Teams",
+    "url": "https://www.harness.io/blog/ai-powered-devops",
+    "source": "Harness Blog",
+    "category": "AI",
+    "published": "2026-12-31T00:00:00Z"
+  },
+  {
+    "title": "AI Software Delivery Platform: The Future of Delivery",
+    "url": "https://www.harness.io/blog/ai-software-delivery-platform",
+    "source": "Harness Blog",
+    "category": "AI",
+    "published": "2026-12-31T00:00:00Z"
   },
   {
     "title": "Ansible Best Practices: Playbooks, Roles, Secrets, Tests",
